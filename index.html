@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navidad 2026 | Condominio Lomas de la Luz</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Mountains of Christmas, Fredoka, Playfair Display & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Librerías para Exportación Excel (.xlsx) y PDF Navideño Elegante -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+
+    <!-- Configuración de colores y tipografías personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        festive: ['"Mountains of Christmas"', 'cursive'],
+                        display: ['"Fredoka"', 'system-ui', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        pine: {
+                            950: '#061520',
+                            900: '#0b2530',
+                            800: '#0f382e',
+                            700: '#165242',
+                        },
+                        gold: {
+                            200: '#fef08a',
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        festive: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo nocturno navideño mágico: cielo invernal estrellado con aurora cálida y verde pino */
+        body {
+            background:
+                radial-gradient(ellipse at 50% -10%, rgba(251, 191, 36, 0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 15% 20%, rgba(220, 38, 38, 0.14) 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 25%, rgba(22, 163, 74, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 0%, #17496d 0%, #0d2e42 40%, #0b2b24 78%, #061714 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Canvas de nieve mágica en primer y segundo plano */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #snow-front-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Borde estilo bastón de caramelo (Candy Cane) con brillo festivo */
+        .candy-cane-border {
+            background: repeating-linear-gradient(
+                -45deg,
+                #dc2626,
+                #dc2626 12px,
+                #ffffff 12px,
+                #ffffff 24px,
+                #16a34a 24px,
+                #16a34a 30px,
+                #ffffff 30px,
+                #ffffff 42px
+            );
+            box-shadow:
+                0 25px 65px -12px rgba(0, 0, 0, 0.72),
+                0 0 38px rgba(251, 191, 36, 0.22);
+        }
+
+        /* Animación de luces navideñas */
+        @keyframes twinkleBulb {
+            0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1.3); }
+            50% { opacity: 0.42; transform: scale(0.86); filter: brightness(0.8); }
+        }
+        .bulb-1 { animation: twinkleBulb 1.7s infinite ease-in-out 0s; }
+        .bulb-2 { animation: twinkleBulb 1.7s infinite ease-in-out 0.42s; }
+        .bulb-3 { animation: twinkleBulb 1.7s infinite ease-in-out 0.85s; }
+        .bulb-4 { animation: twinkleBulb 1.7s infinite ease-in-out 1.28s; }
+
+        /* Balanceo suave de esferas navideñas */
+        @keyframes swingOrnament {
+            0%, 100% { transform: rotate(-7deg); }
+            50% { transform: rotate(7deg); }
+        }
+        .ornament-swing-left {
+            transform-origin: top center;
+            animation: swingOrnament 3.6s ease-in-out infinite;
+        }
+        .ornament-swing-right {
+            transform-origin: top center;
+            animation: swingOrnament 4.1s ease-in-out infinite reverse;
+        }
+
+        /* Rebote divertido al seleccionar torre */
+        @keyframes popBounce {
+            0% { transform: scale(0.92); }
+            50% { transform: scale(1.09); }
+            100% { transform: scale(1.02); }
+        }
+
+        /* Brillo sutil en el botón principal */
+        @keyframes shimmerBtn {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .festive-cta-btn {
+            background-size: 200% 200%;
+            animation: shimmerBtn 4s ease infinite;
+        }
+
+        /* Animaciones suaves de entrada */
+        .fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animación de confeti/destellos en confirmación */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            opacity: 0;
+            pointer-events: none;
+            animation: confettiBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes confettiBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+            }
+        }
+
+        /* Estado activo de botones de torre */
+        .tower-btn-active {
+            background: linear-gradient(135deg, #166534 0%, #0f382e 100%) !important;
+            color: #ffffff !important;
+            border-color: #fbbf24 !important;
+            box-shadow: 0 6px 14px -2px rgba(22, 101, 52, 0.45), 0 0 0 2px rgba(251, 191, 36, 0.65);
+            animation: popBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .tower-btn-active .tower-star {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased flex flex-col min-h-screen relative selection:bg-gold-300 selection:text-pine-950">
+
+    <!-- Fondo animado de cielo estrellado y nieve navideña -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <!-- Copos cristalinos suaves en primer plano -->
+    <canvas id="snow-front-canvas" aria-hidden="true"></canvas>
+
+    <!-- Notificaciones flotantes (Toast) -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+    <!-- ====================================================== -->
+    <!-- VISTA PÚBLICA: FORMULARIO MÁGICO PARA VECINOS          -->
+    <!-- ====================================================== -->
+    <main id="public-view" class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-7 sm:py-10 w-full">
+
+        <!-- Insignia luminosa flotante superior -->
+        <div class="mb-3.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pine-950/60 backdrop-blur-md border border-gold-400/40 text-gold-200 text-xs font-bold tracking-wide shadow-lg fade-up">
+            <span>❄️</span>
+            <span>Navidad Mágica 2026</span>
+            <span>✨</span>
+        </div>
+
+        <!-- Marco Exterior estilo Bastón de Caramelo -->
+        <div class="w-full max-w-md candy-cane-border p-[6px] rounded-[34px] fade-up relative">
+
+            <!-- Copo de nieve acumulado decorativo sobre la tarjeta -->
+            <div class="w-full bg-[#fffdf9] rounded-[28px] overflow-hidden relative">
+
+                <!-- Guirnalda de Luces Navideñas Colgantes -->
+                <div class="relative bg-gradient-to-b from-[#991b1b] via-[#dc2626] to-[#991b1b] pt-2 pb-7 px-5 text-center overflow-hidden">
+
+                    <!-- Destellos decorativos de fondo en el header -->
+                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#fde68a 1.2px, transparent 1.2px); background-size: 22px 22px;"></div>
+
+                    <!-- Cable y focos de colores -->
+                    <div class="w-full flex items-start justify-between px-1 -mt-1 mb-2 relative z-20" aria-hidden="true">
+                        <svg class="absolute top-0 left-0 w-full h-5 pointer-events-none" viewBox="0 0 400 22" preserveAspectRatio="none">
+                            <path d="M0,2 Q50,18 100,4 T200,4 T300,4 T400,2" fill="none" stroke="#1e293b" stroke-width="2.2" />
+                        </svg>
+                        <span class="bulb-1 w-3.5 h-4 rounded-full bg-yellow-300 shadow-[0_0_14px_#fde047] mt-1.5 border border-yellow-100"></span>
+                        <span class="bulb-2 w-3.5 h-4 rounded-full bg-sky-300 shadow-[0_0_14px_#7dd3fc] mt-3 border border-sky-100"></span>
+                        <span class="bulb-3 w-3.5 h-4 rounded-full bg-emerald-400 shadow-[0_0_14px_#4ade80] mt-1.5 border border-emerald-100"></span>
+                        <span class="bulb-4 w-3.5 h-4 rounded-full bg-rose-300 shadow-[0_0_14px_#fda4af] mt-3 border border-rose-100"></span>
+                        <span class="bulb-1 w-3.5 h-4 rounded-full bg-amber-300 shadow-[0_0_14px_#fcd34d] mt-1.5 border border-amber-100"></span>
+                        <span class="bulb-2 w-3.5 h-4 rounded-full bg-sky-300 shadow-[0_0_14px_#7dd3fc] mt-3 border border-sky-100"></span>
+                        <span class="bulb-3 w-3.5 h-4 rounded-full bg-emerald-400 shadow-[0_0_14px_#4ade80] mt-1.5 border border-emerald-100"></span>
+                        <span class="bulb-4 w-3.5 h-4 rounded-full bg-yellow-300 shadow-[0_0_14px_#fde047] mt-3 border border-yellow-100"></span>
+                    </div>
+
+                    <!-- Esfera Colgante Izquierda -->
+                    <div class="ornament-swing-left absolute top-3 left-3 z-10 pointer-events-none" aria-hidden="true">
+                        <svg class="w-10 h-16 drop-shadow-md" viewBox="0 0 40 68">
+                            <line x1="20" y1="0" x2="20" y2="24" stroke="#fde68a" stroke-width="2" />
+                            <rect x="15" y="22" width="10" height="5" rx="2" fill="#f59e0b" />
+                            <circle cx="20" cy="44" r="17" fill="#f59e0b" />
+                            <path d="M5,42 Q20,52 35,42" fill="none" stroke="#fef3c7" stroke-width="2.5" stroke-dasharray="3 3" />
+                            <circle cx="14" cy="36" r="4" fill="#ffffff" opacity="0.35" />
+                        </svg>
+                    </div>
+
+                    <!-- Esfera Colgante Derecha -->
+                    <div class="ornament-swing-right absolute top-3 right-3 z-10 pointer-events-none" aria-hidden="true">
+                        <svg class="w-10 h-16 drop-shadow-md" viewBox="0 0 40 68">
+                            <line x1="20" y1="0" x2="20" y2="20" stroke="#fde68a" stroke-width="2" />
+                            <rect x="15" y="18" width="10" height="5" rx="2" fill="#fde68a" />
+                            <circle cx="20" cy="40" r="16" fill="#16a34a" />
+                            <path d="M6,38 Q20,48 34,38" fill="none" stroke="#fde68a" stroke-width="2.5" />
+                            <circle cx="14" cy="33" r="3.5" fill="#ffffff" opacity="0.35" />
+                        </svg>
+                    </div>
+
+                    <!-- Listón Navideño Superior -->
+                    <div class="relative z-20 inline-flex items-center justify-center px-4 py-1 rounded-full bg-white/95 text-pine-800 shadow-md border-2 border-gold-400 mb-3">
+                        <span class="font-display text-xs sm:text-[13px] font-bold tracking-wide">
+                            🎄 Condominio Lomas de la Luz 🎄
+                        </span>
+                    </div>
+
+                    <!-- Escena Ilustrada Infantil: Muñeco de Nieve, Papá Noel y Arbolito -->
+                    <div class="relative z-20 flex items-end justify-center gap-3 my-1" aria-hidden="true">
+                        <!-- Muñeco de Nieve -->
+                        <svg class="w-12 h-14 drop-shadow" viewBox="0 0 60 70">
+                            <circle cx="30" cy="52" r="14" fill="#ffffff" />
+                            <circle cx="30" cy="31" r="10" fill="#ffffff" />
+                            <rect x="20" y="17" width="20" height="4" rx="2" fill="#1e293b" />
+                            <rect x="23" y="8" width="14" height="10" rx="2" fill="#1e293b" />
+                            <rect x="23" y="15" width="14" height="2.5" fill="#dc2626" />
+                            <circle cx="26.5" cy="29" r="1.6" fill="#1e293b" />
+                            <circle cx="33.5" cy="29" r="1.6" fill="#1e293b" />
+                            <polygon points="30,31 38,33 30,34.5" fill="#f97316" />
+                            <rect x="21" y="38" width="18" height="4" rx="2" fill="#dc2626" />
+                            <rect x="33" y="40" width="4" height="9" rx="1.5" fill="#dc2626" />
+                            <circle cx="30" cy="48" r="1.5" fill="#1e293b" />
+                            <circle cx="30" cy="54" r="1.5" fill="#1e293b" />
+                        </svg>
+
+                        <!-- Papá Noel Tierno (Centro) -->
+                        <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 72 72">
+                            <path d="M18,28 C20,10 52,10 54,28 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5" />
+                            <circle cx="56" cy="20" r="5" fill="#ffffff" />
+                            <rect x="14" y="24" width="44" height="8" rx="4" fill="#ffffff" />
+                            <circle cx="36" cy="39" r="15" fill="#fed7aa" />
+                            <path d="M19,40 C19,58 53,58 53,40 C48,45 42,42 36,44 C30,42 24,45 19,40 Z" fill="#ffffff" />
+                            <circle cx="30" cy="37" r="2" fill="#1e293b" />
+                            <circle cx="42" cy="37" r="2" fill="#1e293b" />
+                            <circle cx="25" cy="40" r="2.8" fill="#fca5a5" opacity="0.7" />
+                            <circle cx="47" cy="40" r="2.8" fill="#fca5a5" opacity="0.7" />
+                            <circle cx="36" cy="40" r="3" fill="#ef4444" />
+                            <path d="M26,44 Q31,41 36,44 Q41,41 46,44" fill="none" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round" />
+                        </svg>
+
+                        <!-- Arbolito con Estrella y Regalo -->
+                        <svg class="w-14 h-14 drop-shadow" viewBox="0 0 64 64">
+                            <rect x="28" y="48" width="8" height="10" rx="1.5" fill="#78350f" />
+                            <polygon points="32,12 14,34 50,34" fill="#15803d" />
+                            <polygon points="32,22 10,48 54,48" fill="#16a34a" />
+                            <polygon points="32,3 34.5,9 41,9.5 36,13.5 37.5,20 32,16.5 26.5,20 28,13.5 23,9.5 29.5,9" fill="#fde047" />
+                            <circle cx="26" cy="31" r="2.3" fill="#ef4444" />
+                            <circle cx="38" cy="36" r="2.3" fill="#fde047" />
+                            <circle cx="24" cy="43" r="2.3" fill="#38bdf8" />
+                            <circle cx="39" cy="44" r="2.3" fill="#ef4444" />
+                            <rect x="42" y="47" width="14" height="11" rx="2" fill="#f59e0b" />
+                            <rect x="47.5" y="47" width="3" height="11" fill="#dc2626" />
+                            <rect x="42" y="51" width="14" height="3" fill="#dc2626" />
+                        </svg>
+                    </div>
+
+                    <!-- Título Principal Alegre -->
+                    <h1 class="relative z-20 font-festive text-4xl sm:text-[42px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)] leading-none mt-1">
+                        ¡Registro Navideño de Niños!
+                    </h1>
+
+                    <!-- Subtítulo Cálido -->
+                    <p class="relative z-20 mt-2 text-xs sm:text-sm text-amber-100 font-semibold leading-snug max-w-xs mx-auto">
+                        Anota a tus pequeños para que no se pierdan las sorpresas de Navidad en nuestro condominio ✨
+                    </p>
+
+                    <!-- Onda de Nieve Acumulada en el borde inferior del encabezado -->
+                    <svg class="absolute bottom-0 left-0 w-full h-5 text-[#fffdf9]" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0,14 Q40,2 80,14 T160,12 T240,15 T320,10 T400,14 L400,24 L0,24 Z" fill="currentColor" />
+                    </svg>
+                </div>
+
+                <!-- Contenedor del Formulario / Confirmación -->
+                <div class="p-6 sm:p-7 relative">
+
+                    <!-- FORMULARIO -->
+                    <form id="registration-form" class="space-y-5" novalidate>
+
+                        <!-- 1. Nombre completo -->
+                        <div>
+                            <label for="child-name" class="block font-display text-sm font-semibold text-pine-800 mb-1.5">
+                                🌟 Nombre completo del niño o niña <span class="text-festive-600">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="child-name"
+                                name="child-name"
+                                required
+                                maxlength="120"
+                                autocomplete="off"
+                                placeholder="Ej: Sofía Martínez Pérez"
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-200/80 bg-amber-50/30 text-slate-900 placeholder-slate-400 text-base font-semibold focus:outline-none focus:bg-white focus:border-pine-700 focus:ring-4 focus:ring-pine-800/10 transition-all"
+                            >
+                        </div>
+
+                        <!-- 2. Selector visual táctil de Torre (1 al 7) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="block font-display text-sm font-semibold text-pine-800">
+                                    🏢 Selecciona tu Torre <span class="text-festive-600">*</span>
+                                </label>
+                                <span id="selected-tower-label" class="text-xs font-bold text-festive-600 bg-red-50 px-2.5 py-0.5 rounded-full"></span>
+                            </div>
+
+                            <!-- Input oculto para mantener el valor seleccionado -->
+                            <input type="hidden" id="child-tower" name="child-tower" required>
+
+                            <div id="tower-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-2" role="radiogroup" aria-label="Selecciona tu torre">
+                                <!-- Botones generados por JS (1 al 7) -->
+                            </div>
+                            <p id="tower-error" class="hidden text-xs text-festive-600 font-bold mt-1.5">
+                                Por favor, toca el número de tu torre.
+                            </p>
+                        </div>
+
+                        <!-- 3. Número de departamento -->
+                        <div>
+                            <label for="child-apt" class="block font-display text-sm font-semibold text-pine-800 mb-1.5">
+                                🚪 Número de departamento <span class="text-festive-600">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="child-apt"
+                                name="child-apt"
+                                required
+                                maxlength="30"
+                                autocomplete="off"
+                                inputmode="text"
+                                placeholder="Ej: 304"
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-200/80 bg-amber-50/30 text-slate-900 placeholder-slate-400 text-base font-semibold focus:outline-none focus:bg-white focus:border-pine-700 focus:ring-4 focus:ring-pine-800/10 transition-all"
+                            >
+                        </div>
+
+                        <!-- Botón Principal de Envío -->
+                        <button
+                            type="submit"
+                            id="submit-btn"
+                            class="festive-cta-btn w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-festive-700 via-festive-500 to-festive-700 hover:from-festive-700 hover:to-festive-800 text-white font-display font-bold text-lg tracking-wide border-2 border-gold-400 shadow-[0_10px_24px_-6px_rgba(220,38,38,0.58)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                        >
+                            <span id="submit-btn-text">🎁 ¡Anotar al Niño/a!</span>
+                            <svg id="submit-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- PANTALLA DE CONFIRMACIÓN FESTIVA -->
+                    <div id="success-screen" class="hidden text-center py-3 fade-up relative overflow-visible">
+                        <div id="confetti-anchor" class="absolute top-10 left-1/2 -translate-x-1/2 w-1 h-1 pointer-events-none"></div>
+
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-50 border-4 border-gold-400 mb-3 shadow-md text-4xl">
+                            🎅
+                        </div>
+
+                        <h2 class="font-festive text-4xl font-bold text-festive-600">¡Yupi! ¡Ya está anotado!</h2>
+                        <p class="text-sm text-slate-600 font-semibold mt-1 mb-5">
+                            Papá Noel ya recibió los datos en la lista oficial de Lomas de la Luz ✨
+                        </p>
+
+                        <!-- Resumen del registro ingresado -->
+                        <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-4 mb-6 text-left space-y-2 shadow-inner">
+                            <div class="flex justify-between items-center text-sm gap-2">
+                                <span class="text-slate-600 font-semibold">Niño/a:</span>
+                                <span id="summary-name" class="font-bold text-pine-900 text-right"></span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm border-t border-emerald-200/70 pt-2">
+                                <span class="text-slate-600 font-semibold">Ubicación:</span>
+                                <span id="summary-location" class="font-bold text-festive-600"></span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="register-another-btn"
+                            class="w-full py-3.5 px-6 rounded-2xl bg-pine-800 hover:bg-pine-900 text-white font-display font-bold text-base border-2 border-gold-400 shadow-md active:scale-[0.98] transition-all cursor-pointer"
+                        >
+                            🎄 Registrar a otro niño/a
+                        </button>
+                    </div>
+
+                    <!-- Adorno inferior sutil: Muérdago / Acebo y Regalos -->
+                    <div class="mt-6 pt-3 border-t border-amber-100 flex items-center justify-between text-xs text-slate-400 select-none" aria-hidden="true">
+                        <span class="text-base">🎁</span>
+                        <div class="flex items-center gap-1.5 font-display font-semibold text-pine-700/80">
+                            <span>❄️</span>
+                            <span>¡Feliz Navidad Vecinos!</span>
+                            <span>❄️</span>
+                        </div>
+                        <svg class="w-7 h-5" viewBox="0 0 36 24">
+                            <path d="M18,14 C12,6 4,8 2,14 C8,16 12,18 18,14 Z" fill="#16a34a" />
+                            <path d="M18,14 C24,6 32,8 34,14 C28,16 24,18 18,14 Z" fill="#15803d" />
+                            <circle cx="18" cy="13" r="3" fill="#dc2626" />
+                            <circle cx="15" cy="16" r="2.5" fill="#ef4444" />
+                            <circle cx="21" cy="16" r="2.5" fill="#b91c1c" />
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ====================================================== -->
+    <!-- VISTA PERFIL ADMINISTRADOR (PANEL DE GESTIÓN)          -->
+    <!-- ====================================================== -->
+    <section id="admin-view" class="hidden relative z-20 flex-grow w-full max-w-6xl mx-auto px-4 py-6 sm:py-8 fade-up">
+
+        <!-- Tarjeta Contenedora del Panel -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl shadow-black/45 border border-gold-400/40 overflow-hidden">
+
+            <!-- Franja superior navideña dorada -->
+            <div class="h-2 w-full bg-gradient-to-r from-pine-800 via-gold-400 to-festive-600"></div>
+
+            <!-- Barra de Estado de Base de Datos -->
+            <div id="db-status-banner" class="px-5 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 border-b">
+                <!-- Se actualiza dinámicamente -->
+            </div>
+
+            <!-- Encabezado Perfil Admin -->
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-gradient-to-r from-emerald-50/40 via-white to-amber-50/40">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pine-800 to-pine-950 text-gold-300 flex items-center justify-center text-2xl shadow-md border border-gold-400/40 shrink-0">
+                        🎄
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-gold-600">
+                            Mi Perfil Administrador &bull; Navidad 2026
+                        </span>
+                        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900 mt-0.5">
+                            Condominio Lomas de la Luz
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción Rápida y Descarga (Excel + PDF Navideño) -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                        type="button"
+                        id="refresh-data-btn"
+                        title="Actualizar registros desde la nube"
+                        class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    >
+                        <svg id="refresh-icon" class="w-4 h-4 text-pine-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Actualizar</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="copy-neighbor-link-btn"
+                        class="px-3.5 py-2.5 rounded-xl bg-pine-900 hover:bg-pine-800 text-white text-sm font-bold transition-all flex items-center gap-2 shadow-sm cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        Copiar link vecinos
+                    </button>
+
+                    <!-- Botón Descargar Excel (.xlsx) -->
+                    <button
+                        type="button"
+                        id="export-excel-btn"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-all flex items-center gap-2 shadow-sm border border-emerald-600 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Descargar Excel
+                    </button>
+
+                    <!-- Botón Descargar PDF Elegante y Navideño -->
+                    <button
+                        type="button"
+                        id="export-pdf-btn"
+                        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-festive-700 via-festive-600 to-festive-700 hover:from-festive-800 hover:to-festive-800 text-white text-sm font-bold transition-all flex items-center gap-2 shadow-md border border-gold-400 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        🎄 PDF Navideño
+                    </button>
+
+                    <button
+                        type="button"
+                        id="back-to-form-btn"
+                        class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Salir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenido Principal Admin -->
+            <div class="p-5 sm:p-6 space-y-6">
+
+                <!-- Tarjetas Interactivas de Conteo (Total + Torres 1 a 7) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                            Resumen por Torre (toca una torre para filtrar)
+                        </h2>
+                        <button
+                            type="button"
+                            id="filter-all-btn"
+                            class="text-xs font-bold text-pine-800 hover:text-festive-600 underline underline-offset-2 cursor-pointer"
+                        >
+                            Ver Todas las Torres
+                        </button>
+                    </div>
+
+                    <div id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                        <!-- Generado dinámicamente por JS -->
+                    </div>
+                </div>
+
+                <!-- Barra de Búsqueda Instantánea -->
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <div class="relative flex-grow max-w-md">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="admin-search"
+                            placeholder="Buscar por nombre del niño/a o depto..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-800/15 transition-all"
+                        >
+                    </div>
+
+                    <div class="text-xs text-slate-500 font-semibold flex items-center gap-2">
+                        <span>Mostrando <strong id="showing-count" class="text-pine-900 text-sm">0</strong> registros</span>
+                        <span id="active-filter-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Listado de Niños -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+
+                    <!-- Estado Vacío -->
+                    <div id="empty-state" class="hidden py-14 px-4 text-center">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 text-2xl mb-3">
+                            🎁
+                        </div>
+                        <p class="text-slate-700 font-bold text-sm">Aún no hay niños registrados en esta vista</p>
+                        <p class="text-slate-400 text-xs mt-1 max-w-sm mx-auto">
+                            Comparte el link con tus vecinos y cada inscripción aparecerá automáticamente aquí en tu perfil.
+                        </p>
+                    </div>
+
+                    <!-- Tabla (Escritorio) -->
+                    <div class="hidden md:block overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-extrabold">
+                                    <th class="py-3.5 px-5 w-14">#</th>
+                                    <th class="py-3.5 px-5">Nombre del Niño/a</th>
+                                    <th class="py-3.5 px-5">Torre</th>
+                                    <th class="py-3.5 px-5">Depto.</th>
+                                    <th class="py-3.5 px-5">Fecha / Hora</th>
+                                    <th class="py-3.5 px-5 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Filas generadas por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tarjetas (Móvil) -->
+                    <div id="admin-cards-body" class="md:hidden divide-y divide-slate-100">
+                        <!-- Tarjetas generadas por JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- PIE DE PÁGINA DISCRETO                                 -->
+    <!-- ====================================================== -->
+    <footer class="relative z-20 w-full py-5 px-4 text-center mt-auto">
+        <div class="max-w-md mx-auto flex items-center justify-center gap-3 text-xs text-emerald-100/75">
+            <span>Condominio Lomas de la Luz &bull; Navidad 2026</span>
+            <span class="opacity-40">|</span>
+            <button
+                type="button"
+                id="footer-admin-btn"
+                class="inline-flex items-center gap-1.5 text-emerald-100/80 hover:text-gold-300 font-semibold transition-colors py-1 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 cursor-pointer"
+                title="Acceso a Mi Perfil Administrador"
+            >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Mi Perfil (Admin)
+            </button>
+        </div>
+    </footer>
+
+    <!-- ====================================================== -->
+    <!-- MODAL: ACCESO ADMINISTRADOR (CLAVE navidad2026)        -->
+    <!-- ====================================================== -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-pine-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 sm:p-7 fade-up border-2 border-gold-400/50">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-pine-900 text-gold-400 flex items-center justify-center shadow">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-pine-900 leading-tight">Mi Perfil Admin</h3>
+                        <p class="text-[11px] text-slate-500 font-semibold">Ver listado y descargar Excel / PDF</p>
+                    </div>
+                </div>
+                <button type="button" id="close-login-modal" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label for="admin-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                        Contraseña de administrador
+                    </label>
+                    <input
+                        type="password"
+                        id="admin-password"
+                        required
+                        placeholder="Ingresa tu clave..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-800/15 text-base"
+                    >
+                    <p id="login-error" class="hidden text-xs text-festive-600 font-bold mt-1.5">
+                        Contraseña incorrecta. Inténtalo nuevamente.
+                    </p>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" id="cancel-login-btn" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="login-submit-btn" class="flex-1 py-3 rounded-xl bg-pine-900 hover:bg-pine-800 text-white font-bold text-sm shadow-sm cursor-pointer">
+                        Ingresar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL: EDITAR REGISTRO (ADMIN)                         -->
+    <!-- ====================================================== -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-pine-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 fade-up border border-slate-200">
+            <h3 class="font-serif text-xl font-bold text-pine-900 mb-4">Editar Registro</h3>
+            <form id="edit-form" class="space-y-3.5">
+                <input type="hidden" id="edit-id">
+                <div>
+                    <label for="edit-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nombre del niño/a</label>
+                    <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
+                </div>
+                <div>
+                    <label for="edit-tower" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Torre</label>
+                    <select id="edit-tower" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
+                        <option value="Torre 1">Torre 1</option>
+                        <option value="Torre 2">Torre 2</option>
+                        <option value="Torre 3">Torre 3</option>
+                        <option value="Torre 4">Torre 4</option>
+                        <option value="Torre 5">Torre 5</option>
+                        <option value="Torre 6">Torre 6</option>
+                        <option value="Torre 7">Torre 7</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="edit-apt" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Departamento</label>
+                    <input type="text" id="edit-apt" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
+                </div>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" id="cancel-edit-btn" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-pine-900 hover:bg-pine-800 text-white font-bold text-sm shadow-sm cursor-pointer">
+                        Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL: CONFIRMAR ELIMINACIÓN                           -->
+    <!-- ====================================================== -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-pine-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 fade-up">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 text-festive-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-slate-900">¿Eliminar registro?</h3>
+            <p class="text-sm text-slate-500 mt-1.5 mb-6">
+                Se eliminará a <strong id="delete-target-name" class="text-slate-800"></strong> del listado navideño. Esta acción no se puede deshacer.
+            </p>
+            <div class="flex gap-2.5">
+                <button type="button" id="cancel-delete-btn" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-delete-btn" class="flex-1 py-3 rounded-xl bg-festive-600 hover:bg-festive-700 text-white font-semibold text-sm shadow-sm cursor-pointer">
+                    Sí, eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- LÓGICA DE LA APLICACIÓN (VERCEL API + FIREBASE + LOCAL)-->
+    <!-- ====================================================== -->
+    <script type="module">
+        // =========================================================================
+        // 0. CONFIGURACIÓN PRINCIPAL
+        // - Funciona automáticamente con Vercel Storage (Neon Postgres o Upstash KV)
+        //   a través de /api/registros.
+        // - Opcionalmente también soporta Firebase si rellenas FIREBASE_CONFIG.
+        // =========================================================================
+        const FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+
+        const DEFAULT_ADMIN_PASSWORD = "navidad2026";
+        const COLLECTION_NAME = "ninos_lomas_de_la_luz";
+        const LOCAL_STORAGE_KEY = "navidad_lomas_de_la_luz_2026";
+        const SESSION_PASS_KEY = "navidad_lomas_admin_pass_2026";
+        const TOWERS = ["Torre 1", "Torre 2", "Torre 3", "Torre 4", "Torre 5", "Torre 6", "Torre 7"];
+
+        // Estado global
+        let storageMode = "local"; // "vercel-api" | "firebase" | "local"
+        let cloudProviderName = "";
+        let db = null;
+        let firestoreMod = null;
+        let isAdminLoggedIn = false;
+        let adminPasswordSession = sessionStorage.getItem(SESSION_PASS_KEY) || "";
+        let allChildren = [];
+        let activeTowerFilter = "TODAS";
+        let pendingDeleteId = null;
+        let pollIntervalId = null;
+
+        // Referencias DOM
+        const publicView = document.getElementById("public-view");
+        const adminView = document.getElementById("admin-view");
+        const registrationForm = document.getElementById("registration-form");
+        const childNameInput = document.getElementById("child-name");
+        const childTowerInput = document.getElementById("child-tower");
+        const childAptInput = document.getElementById("child-apt");
+        const towerGrid = document.getElementById("tower-grid");
+        const selectedTowerLabel = document.getElementById("selected-tower-label");
+        const towerError = document.getElementById("tower-error");
+        const submitBtn = document.getElementById("submit-btn");
+        const submitBtnText = document.getElementById("submit-btn-text");
+        const submitSpinner = document.getElementById("submit-spinner");
+        const successScreen = document.getElementById("success-screen");
+        const confettiAnchor = document.getElementById("confetti-anchor");
+        const summaryName = document.getElementById("summary-name");
+        const summaryLocation = document.getElementById("summary-location");
+        const registerAnotherBtn = document.getElementById("register-another-btn");
+
+        const dbStatusBanner = document.getElementById("db-status-banner");
+        const refreshDataBtn = document.getElementById("refresh-data-btn");
+        const refreshIcon = document.getElementById("refresh-icon");
+        const copyNeighborLinkBtn = document.getElementById("copy-neighbor-link-btn");
+        const exportExcelBtn = document.getElementById("export-excel-btn");
+        const exportPdfBtn = document.getElementById("export-pdf-btn");
+        const backToFormBtn = document.getElementById("back-to-form-btn");
+        const filterAllBtn = document.getElementById("filter-all-btn");
+        const kpiGrid = document.getElementById("kpi-grid");
+        const adminSearch = document.getElementById("admin-search");
+        const showingCount = document.getElementById("showing-count");
+        const activeFilterBadge = document.getElementById("active-filter-badge");
+        const emptyState = document.getElementById("empty-state");
+        const adminTableBody = document.getElementById("admin-table-body");
+        const adminCardsBody = document.getElementById("admin-cards-body");
+
+        const footerAdminBtn = document.getElementById("footer-admin-btn");
+        const adminLoginModal = document.getElementById("admin-login-modal");
+        const closeLoginModal = document.getElementById("close-login-modal");
+        const adminLoginForm = document.getElementById("admin-login-form");
+        const adminPasswordInput = document.getElementById("admin-password");
+        const loginError = document.getElementById("login-error");
+        const cancelLoginBtn = document.getElementById("cancel-login-btn");
+        const loginSubmitBtn = document.getElementById("login-submit-btn");
+
+        const editModal = document.getElementById("edit-modal");
+        const editForm = document.getElementById("edit-form");
+        const editIdInput = document.getElementById("edit-id");
+        const editNameInput = document.getElementById("edit-name");
+        const editTowerInput = document.getElementById("edit-tower");
+        const editAptInput = document.getElementById("edit-apt");
+        const cancelEditBtn = document.getElementById("cancel-edit-btn");
+
+        const deleteModal = document.getElementById("delete-modal");
+        const deleteTargetName = document.getElementById("delete-target-name");
+        const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
+        const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+        // =========================================================================
+        // 1. NIEVE MÁGICA MULTICAPA (COPOS CRISTALINOS + ESTRELLAS TITILANTES)
+        // =========================================================================
+        function drawCrystalSnowflake(ctx, x, y, radius, angle, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+            ctx.lineWidth = Math.max(1, radius * 0.16);
+            ctx.lineCap = "round";
+
+            for (let i = 0; i < 6; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -radius);
+                // Ramitas laterales del cristal de nieve
+                const branchY = -radius * 0.58;
+                const branchLen = radius * 0.34;
+                ctx.moveTo(0, branchY);
+                ctx.lineTo(-branchLen, branchY - branchLen * 0.7);
+                ctx.moveTo(0, branchY);
+                ctx.lineTo(branchLen, branchY - branchLen * 0.7);
+                ctx.stroke();
+                ctx.rotate(Math.PI / 3);
+            }
+            ctx.restore();
+        }
+
+        function initSnowCanvas() {
+            const backCanvas = document.getElementById("snow-canvas");
+            const frontCanvas = document.getElementById("snow-front-canvas");
+            const bCtx = backCanvas.getContext("2d");
+            const fCtx = frontCanvas.getContext("2d");
+
+            let width = (backCanvas.width = frontCanvas.width = window.innerWidth);
+            let height = (backCanvas.height = frontCanvas.height = window.innerHeight);
+
+            const isMobile = width < 640;
+
+            // Capa trasera: copos suaves y luminosos
+            const backCount = isMobile ? 65 : 115;
+            const backFlakes = Array.from({ length: backCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3.2 + 1.1,
+                speedY: Math.random() * 1.15 + 0.45,
+                swayAmp: Math.random() * 0.65 + 0.2,
+                swayPhase: Math.random() * Math.PI * 2,
+                swaySpeed: Math.random() * 0.02 + 0.008,
+                opacity: Math.random() * 0.6 + 0.28
+            }));
+
+            // Capa frontal: copos cristalinos detallados que caen suavemente
+            const crystalCount = isMobile ? 14 : 26;
+            const crystals = Array.from({ length: crystalCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 5.5 + 4.5,
+                speedY: Math.random() * 0.95 + 0.55,
+                swayAmp: Math.random() * 0.8 + 0.3,
+                swayPhase: Math.random() * Math.PI * 2,
+                swaySpeed: Math.random() * 0.018 + 0.008,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.016,
+                opacity: Math.random() * 0.42 + 0.25
+            }));
+
+            // Estrellas doradas titilantes en el cielo nocturno
+            const starCount = isMobile ? 26 : 48;
+            const stars = Array.from({ length: starCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * (height * 0.7),
+                r: Math.random() * 1.7 + 0.6,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.03 + 0.012
+            }));
+
+            window.addEventListener("resize", () => {
+                width = backCanvas.width = frontCanvas.width = window.innerWidth;
+                height = backCanvas.height = frontCanvas.height = window.innerHeight;
+            });
+
+            function draw() {
+                bCtx.clearRect(0, 0, width, height);
+                fCtx.clearRect(0, 0, width, height);
+
+                // 1. Estrellas titilantes
+                for (const s of stars) {
+                    s.phase += s.speed;
+                    const alpha = 0.22 + (Math.sin(s.phase) + 1) * 0.36;
+                    bCtx.beginPath();
+                    bCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    bCtx.fillStyle = `rgba(253, 230, 138, ${alpha})`;
+                    bCtx.fill();
+                }
+
+                // 2. Copos redondos suaves con halo
+                for (const f of backFlakes) {
+                    f.swayPhase += f.swaySpeed;
+                    f.y += f.speedY;
+                    f.x += Math.sin(f.swayPhase) * f.swayAmp;
+
+                    bCtx.beginPath();
+                    bCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    bCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    bCtx.fill();
+
+                    if (f.y > height + 8) {
+                        f.y = -8;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 8) f.x = -8;
+                    if (f.x < -8) f.x = width + 8;
+                }
+
+                // 3. Cristales de nieve detallados en primer plano
+                for (const c of crystals) {
+                    c.swayPhase += c.swaySpeed;
+                    c.y += c.speedY;
+                    c.x += Math.sin(c.swayPhase) * c.swayAmp;
+                    c.angle += c.spin;
+
+                    drawCrystalSnowflake(fCtx, c.x, c.y, c.r, c.angle, c.opacity);
+
+                    if (c.y > height + 16) {
+                        c.y = -16;
+                        c.x = Math.random() * width;
+                    }
+                    if (c.x > width + 16) c.x = -16;
+                    if (c.x < -16) c.x = width + 16;
+                }
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /** Explosión festiva de confeti al registrar a un niño/a */
+        function triggerConfetti() {
+            const colors = ["#d4af37", "#dc2626", "#16a34a", "#f59e0b", "#fef08a", "#38bdf8"];
+            confettiAnchor.innerHTML = "";
+            for (let i = 0; i < 32; i++) {
+                const piece = document.createElement("span");
+                piece.className = "confetti-piece";
+                const angle = (Math.PI * 2 * i) / 32 + (Math.random() * 0.3 - 0.15);
+                const distance = 50 + Math.random() * 85;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 18;
+                const rot = Math.floor(Math.random() * 360) + "deg";
+
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.setProperty("--tx", `${tx}px`);
+                piece.style.setProperty("--ty", `${ty}px`);
+                piece.style.setProperty("--rot", rot);
+                confettiAnchor.appendChild(piece);
+            }
+        }
+
+        /** Notificaciones flotantes */
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const colors = type === "error"
+                ? "bg-festive-700 text-white border-festive-500"
+                : "bg-pine-900 text-white border-gold-400/60";
+
+            toast.className = `${colors} border px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold pointer-events-auto fade-up`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatDate(isoStr) {
+            if (!isoStr) return "-";
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return "-";
+            return d.toLocaleString("es-CL", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+        // =========================================================================
+        // 2. SELECTOR TÁCTIL DE TORRES (1 AL 7)
+        // =========================================================================
+        function buildTowerSelector() {
+            towerGrid.innerHTML = TOWERS.map((towerName, index) => {
+                const num = index + 1;
+                return `
+                    <button
+                        type="button"
+                        data-tower="${towerName}"
+                        class="tower-btn relative h-13 py-2 rounded-2xl border-2 border-amber-200/80 bg-amber-50/40 hover:bg-amber-100/60 text-pine-900 font-display font-bold text-base transition-all flex flex-col items-center justify-center cursor-pointer"
+                        aria-pressed="false"
+                    >
+                        <span class="tower-star absolute -top-1.5 -right-1.5 text-[11px] opacity-0 scale-50 transition-all duration-200">⭐</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider opacity-65 leading-none">Torre</span>
+                        <span class="leading-tight text-lg">${num}</span>
+                    </button>
+                `;
+            }).join("");
+
+            towerGrid.querySelectorAll(".tower-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const selected = btn.getAttribute("data-tower");
+                    childTowerInput.value = selected;
+                    selectedTowerLabel.textContent = `🎄 ${selected}`;
+                    towerError.classList.add("hidden");
+
+                    towerGrid.querySelectorAll(".tower-btn").forEach(b => {
+                        b.classList.remove("tower-btn-active");
+                        b.setAttribute("aria-pressed", "false");
+                    });
+                    btn.classList.add("tower-btn-active");
+                    btn.setAttribute("aria-pressed", "true");
+                });
+            });
+        }
+
+        function resetTowerSelector() {
+            childTowerInput.value = "";
+            selectedTowerLabel.textContent = "";
+            towerGrid.querySelectorAll(".tower-btn").forEach(b => {
+                b.classList.remove("tower-btn-active");
+                b.setAttribute("aria-pressed", "false");
+            });
+        }
+
+        // =========================================================================
+        // 3. CAPA DE PERSISTENCIA (VERCEL API -> FIREBASE -> LOCALSTORAGE)
+        // =========================================================================
+        async function initPersistence() {
+            // 1) Si el usuario configuró credenciales de Firebase explícitamente
+            const hasFirebaseKey = FIREBASE_CONFIG && typeof FIREBASE_CONFIG.apiKey === "string" && FIREBASE_CONFIG.apiKey.trim() !== "";
+            if (hasFirebaseKey) {
+                try {
+                    const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+                    firestoreMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+                    const app = appMod.initializeApp(FIREBASE_CONFIG);
+                    db = firestoreMod.getFirestore(app);
+                    storageMode = "firebase";
+
+                    const colRef = firestoreMod.collection(db, COLLECTION_NAME);
+                    firestoreMod.onSnapshot(colRef, (snapshot) => {
+                        allChildren = snapshot.docs.map(docSnap => ({
+                            id: docSnap.id,
+                            ...docSnap.data()
+                        }));
+                        if (isAdminLoggedIn) renderAdminDashboard();
+                    });
+                    updateDbStatusBanner();
+                    return;
+                } catch (err) {
+                    console.warn("No se pudo iniciar Firebase, verificando API de Vercel:", err);
+                }
+            }
+
+            // 2) Verificar API Serverless de Vercel (/api/registros?action=status)
+            try {
+                const resp = await fetch("/api/registros?action=status", { cache: "no-store" });
+                if (resp.ok) {
+                    const statusData = await resp.json();
+                    if (statusData && statusData.cloudConfigured) {
+                        storageMode = "vercel-api";
+                        cloudProviderName = statusData.provider === "postgres" ? "PostgreSQL" : "Vercel KV / Redis";
+                        updateDbStatusBanner();
+                        return;
+                    }
+                }
+            } catch (_) {
+                // Ejecutándose como archivo estático local sin servidor
+            }
+
+            // 3) Respaldo LocalStorage
+            storageMode = "local";
+            loadLocalData();
+            updateDbStatusBanner();
+        }
+
+        function updateDbStatusBanner() {
+            if (storageMode === "vercel-api") {
+                dbStatusBanner.className = "px-5 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2 border-b bg-emerald-50 text-emerald-800 border-emerald-200/80";
+                dbStatusBanner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Nube Activa (${escapeHTML(cloudProviderName)}) &mdash; Todos los registros de los vecinos llegan aquí en vivo</span>
+                    </div>
+                    <span class="text-[11px] text-emerald-700 font-semibold">Sincronización automática activa</span>
+                `;
+            } else if (storageMode === "firebase") {
+                dbStatusBanner.className = "px-5 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2 border-b bg-emerald-50 text-emerald-800 border-emerald-200/80";
+                dbStatusBanner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Conectado a la Nube (Firebase) &mdash; Actualización en tiempo real</span>
+                    </div>
+                `;
+            } else {
+                dbStatusBanner.className = "px-5 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2 border-b bg-amber-50 text-amber-900 border-amber-200/80";
+                dbStatusBanner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span>Modo Prueba Local &mdash; En Vercel ve a la pestaña <strong>Storage &rarr; Create Database (Neon Postgres)</strong> para recibir datos de otros celulares</span>
+                    </div>
+                `;
+            }
+        }
+
+        function loadLocalData() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                allChildren = raw ? JSON.parse(raw) : [];
+            } catch {
+                allChildren = [];
+            }
+            if (isAdminLoggedIn) renderAdminDashboard();
+        }
+
+        function saveLocalData() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allChildren));
+        }
+
+        async function fetchCloudRecords() {
+            if (storageMode !== "vercel-api" || !adminPasswordSession) return;
+            try {
+                refreshIcon.classList.add("animate-spin");
+                const resp = await fetch("/api/registros", {
+                    method: "GET",
+                    headers: {
+                        "x-admin-password": adminPasswordSession
+                    },
+                    cache: "no-store"
+                });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (Array.isArray(data.items)) {
+                        allChildren = data.items;
+                        renderAdminDashboard();
+                    }
+                }
+            } catch (err) {
+                console.error("Error al sincronizar registros:", err);
+            } finally {
+                setTimeout(() => refreshIcon.classList.remove("animate-spin"), 350);
+            }
+        }
+
+        async function addChildRecord({ nombre, torre, departamento }) {
+            if (storageMode === "vercel-api") {
+                const resp = await fetch("/api/registros", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nombre, torre, departamento })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.ok) {
+                    throw new Error(data.error || "No se pudo guardar en la nube");
+                }
+                if (isAdminLoggedIn) await fetchCloudRecords();
+                return;
+            }
+
+            const payload = {
+                nombre,
+                torre,
+                departamento,
+                createdAt: new Date().toISOString()
+            };
+
+            if (storageMode === "firebase" && db && firestoreMod) {
+                const colRef = firestoreMod.collection(db, COLLECTION_NAME);
+                await firestoreMod.addDoc(colRef, payload);
+            } else {
+                const newRecord = {
+                    id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+                    ...payload
+                };
+                allChildren.unshift(newRecord);
+                saveLocalData();
+                if (isAdminLoggedIn) renderAdminDashboard();
+            }
+        }
+
+        async function updateChildRecord({ id, nombre, torre, departamento }) {
+            if (storageMode === "vercel-api") {
+                const resp = await fetch("/api/registros", {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-admin-password": adminPasswordSession
+                    },
+                    body: JSON.stringify({ id, nombre, torre, departamento })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.ok) throw new Error(data.error || "Error al actualizar");
+                await fetchCloudRecords();
+                return;
+            }
+
+            if (storageMode === "firebase" && db && firestoreMod) {
+                const docRef = firestoreMod.doc(db, COLLECTION_NAME, id);
+                await firestoreMod.updateDoc(docRef, { nombre, torre, departamento });
+            } else {
+                allChildren = allChildren.map(item =>
+                    item.id === id ? { ...item, nombre, torre, departamento } : item
+                );
+                saveLocalData();
+                renderAdminDashboard();
+            }
+        }
+
+        async function deleteChildRecord(id) {
+            if (storageMode === "vercel-api") {
+                const resp = await fetch(`/api/registros?id=${encodeURIComponent(id)}`, {
+                    method: "DELETE",
+                    headers: {
+                        "x-admin-password": adminPasswordSession
+                    }
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.ok) throw new Error(data.error || "Error al eliminar");
+                await fetchCloudRecords();
+                return;
+            }
+
+            if (storageMode === "firebase" && db && firestoreMod) {
+                const docRef = firestoreMod.doc(db, COLLECTION_NAME, id);
+                await firestoreMod.deleteDoc(docRef);
+            } else {
+                allChildren = allChildren.filter(item => item.id !== id);
+                saveLocalData();
+                if (isAdminLoggedIn) renderAdminDashboard();
+            }
+        }
+
+        // =========================================================================
+        // 4. LÓGICA DEL FORMULARIO PÚBLICO PARA VECINOS
+        // =========================================================================
+        registrationForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const nombre = childNameInput.value.trim().replace(/\s+/g, " ");
+            const torre = childTowerInput.value.trim();
+            const departamento = childAptInput.value.trim().replace(/\s+/g, " ");
+
+            if (!nombre || nombre.length < 2) {
+                showToast("Por favor, ingresa el nombre completo del niño o niña.", "error");
+                childNameInput.focus();
+                return;
+            }
+            if (!torre) {
+                towerError.classList.remove("hidden");
+                showToast("Por favor, selecciona tu torre (1 al 7).", "error");
+                return;
+            }
+            if (!departamento) {
+                showToast("Por favor, ingresa el número de departamento.", "error");
+                childAptInput.focus();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtnText.textContent = "Guardando en la lista...";
+            submitSpinner.classList.remove("hidden");
+
+            try {
+                await addChildRecord({ nombre, torre, departamento });
+
+                summaryName.textContent = nombre;
+                summaryLocation.textContent = `${torre} • Depto. ${departamento}`;
+                registrationForm.classList.add("hidden");
+                successScreen.classList.remove("hidden");
+                triggerConfetti();
+
+                registrationForm.reset();
+                resetTowerSelector();
+            } catch (error) {
+                console.error("Error al registrar:", error);
+                showToast(error.message || "No se pudo guardar el registro. Intenta nuevamente.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = "🎁 ¡Anotar al Niño/a!";
+                submitSpinner.classList.add("hidden");
+            }
+        });
+
+        registerAnotherBtn.addEventListener("click", () => {
+            successScreen.classList.add("hidden");
+            registrationForm.classList.remove("hidden");
+            childNameInput.focus();
+        });
+
+        // =========================================================================
+        // 5. ACCESO A MI PERFIL ADMINISTRADOR (CLAVE navidad2026)
+        // =========================================================================
+        function openLoginModal() {
+            if (isAdminLoggedIn) return;
+            adminPasswordInput.value = "";
+            loginError.classList.add("hidden");
+            adminLoginModal.classList.remove("hidden");
+            setTimeout(() => adminPasswordInput.focus(), 80);
+        }
+
+        function closeAdminLogin() {
+            adminLoginModal.classList.add("hidden");
+        }
+
+        async function verifyAdminPassword(candidatePassword) {
+            const cleanPass = candidatePassword.trim();
+            if (!cleanPass) return false;
+
+            // Intentar validar con el servidor de Vercel primero si está disponible
+            try {
+                const resp = await fetch("/api/registros", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "login", password: cleanPass })
+                });
+                if (resp.status === 200) {
+                    const data = await resp.json();
+                    if (data.ok && data.authorized) {
+                        if (data.cloudConfigured) {
+                            storageMode = "vercel-api";
+                            cloudProviderName = data.provider === "postgres" ? "PostgreSQL" : "Vercel KV / Redis";
+                            updateDbStatusBanner();
+                        }
+                        return true;
+                    }
+                }
+                if (resp.status === 401) {
+                    return false;
+                }
+            } catch (_) {
+                // Fallback local si no hay servidor Node activo
+            }
+
+            return cleanPass === DEFAULT_ADMIN_PASSWORD;
+        }
+
+        async function enterAdminView(passwordUsed) {
+            isAdminLoggedIn = true;
+            adminPasswordSession = passwordUsed;
+            sessionStorage.setItem(SESSION_PASS_KEY, passwordUsed);
+            closeAdminLogin();
+
+            publicView.classList.add("hidden");
+            footerAdminBtn.classList.add("hidden");
+            adminView.classList.remove("hidden");
+
+            if (storageMode === "vercel-api") {
+                await fetchCloudRecords();
+            } else if (storageMode === "local") {
+                loadLocalData();
+            }
+            renderAdminDashboard();
+
+            // Auto-actualizar cada 15 segundos mientras el perfil esté abierto
+            if (pollIntervalId) clearInterval(pollIntervalId);
+            pollIntervalId = setInterval(() => {
+                if (isAdminLoggedIn && storageMode === "vercel-api") {
+                    fetchCloudRecords();
+                }
+            }, 15000);
+        }
+
+        function exitAdminView() {
+            isAdminLoggedIn = false;
+            adminPasswordSession = "";
+            sessionStorage.removeItem(SESSION_PASS_KEY);
+            if (pollIntervalId) {
+                clearInterval(pollIntervalId);
+                pollIntervalId = null;
+            }
+
+            adminView.classList.add("hidden");
+            publicView.classList.remove("hidden");
+            footerAdminBtn.classList.remove("hidden");
+
+            if (window.location.hash.toLowerCase() === "#admin") {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+        }
+
+        footerAdminBtn.addEventListener("click", openLoginModal);
+        closeLoginModal.addEventListener("click", closeAdminLogin);
+        cancelLoginBtn.addEventListener("click", closeAdminLogin);
+        backToFormBtn.addEventListener("click", exitAdminView);
+        refreshDataBtn.addEventListener("click", async () => {
+            if (storageMode === "vercel-api") {
+                await fetchCloudRecords();
+                showToast("Listado actualizado desde la nube");
+            } else if (storageMode === "local") {
+                loadLocalData();
+                showToast("Listado local actualizado");
+            } else {
+                renderAdminDashboard();
+                showToast("Sincronización en tiempo real activa");
+            }
+        });
+
+        adminLoginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const candidate = adminPasswordInput.value.trim();
+            loginSubmitBtn.disabled = true;
+            loginSubmitBtn.textContent = "Verificando...";
+
+            try {
+                const ok = await verifyAdminPassword(candidate);
+                if (ok) {
+                    await enterAdminView(candidate);
+                    showToast("Bienvenido a tu Perfil Administrador");
+                } else {
+                    loginError.classList.remove("hidden");
+                    adminPasswordInput.select();
+                }
+            } finally {
+                loginSubmitBtn.disabled = false;
+                loginSubmitBtn.textContent = "Ingresar";
+            }
+        });
+
+        async function checkAdminUrlTrigger() {
+            const hasHash = window.location.hash.toLowerCase() === "#admin";
+            const params = new URLSearchParams(window.location.search);
+            const hasQuery = params.has("admin");
+
+            if ((hasHash || hasQuery) && !isAdminLoggedIn) {
+                if (adminPasswordSession) {
+                    const ok = await verifyAdminPassword(adminPasswordSession);
+                    if (ok) {
+                        await enterAdminView(adminPasswordSession);
+                        return;
+                    }
+                }
+                openLoginModal();
+            }
+        }
+
+        window.addEventListener("hashchange", checkAdminUrlTrigger);
+
+        // =========================================================================
+        // 6. RENDERIZADO DEL PERFIL ADMINISTRADOR
+        // =========================================================================
+        function getTowerCounts(sourceList = allChildren) {
+            const counts = {};
+            TOWERS.forEach(t => counts[t] = 0);
+            sourceList.forEach(c => {
+                if (counts[c.torre] !== undefined) counts[c.torre]++;
+            });
+            return counts;
+        }
+
+        function getFilteredChildren() {
+            const term = adminSearch.value.trim().toLowerCase();
+
+            const filtered = allChildren.filter(item => {
+                const matchTower = activeTowerFilter === "TODAS" || item.torre === activeTowerFilter;
+                const matchSearch = !term ||
+                    (item.nombre || "").toLowerCase().includes(term) ||
+                    (item.departamento || "").toLowerCase().includes(term);
+                return matchTower && matchSearch;
+            });
+
+            // Ordenar por Torre (1..7) y luego Departamento (orden numérico natural)
+            filtered.sort((a, b) => {
+                const tComp = (a.torre || "").localeCompare(b.torre || "", "es", { numeric: true });
+                if (tComp !== 0) return tComp;
+                return (a.departamento || "").localeCompare(b.departamento || "", "es", { numeric: true });
+            });
+
+            return filtered;
+        }
+
+        function renderAdminDashboard() {
+            const counts = getTowerCounts(allChildren);
+
+            const totalActive = activeTowerFilter === "TODAS"
+                ? "ring-2 ring-gold-500 bg-pine-900 text-white shadow-md"
+                : "bg-pine-900/90 text-white hover:bg-pine-900";
+
+            let kpiHtml = `
+                <button type="button" data-filter="TODAS" class="kpi-filter-btn rounded-2xl p-3 text-center transition-all cursor-pointer flex flex-col items-center justify-center ${totalActive}">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gold-300">Total Niños</span>
+                    <span class="text-2xl font-extrabold mt-0.5">${allChildren.length}</span>
+                </button>
+            `;
+
+            kpiHtml += TOWERS.map((tower, idx) => {
+                const isSelected = activeTowerFilter === tower;
+                const classes = isSelected
+                    ? "border-pine-800 bg-pine-900 text-white ring-2 ring-gold-500 shadow-md"
+                    : "border-slate-200 bg-slate-50 hover:bg-amber-50/60 text-slate-800";
+                const subText = isSelected ? "text-gold-300" : "text-slate-500";
+
+                return `
+                    <button type="button" data-filter="${tower}" class="kpi-filter-btn rounded-2xl border p-3 text-center transition-all cursor-pointer flex flex-col items-center justify-center ${classes}">
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${subText}">Torre ${idx + 1}</span>
+                        <span class="text-xl font-extrabold mt-0.5">${counts[tower]}</span>
+                    </button>
+                `;
+            }).join("");
+
+            kpiGrid.innerHTML = kpiHtml;
+
+            kpiGrid.querySelectorAll(".kpi-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const target = btn.getAttribute("data-filter");
+                    activeTowerFilter = (activeTowerFilter === target && target !== "TODAS") ? "TODAS" : target;
+                    renderAdminDashboard();
+                });
+            });
+
+            const list = getFilteredChildren();
+            showingCount.textContent = list.length;
+
+            if (activeTowerFilter !== "TODAS") {
+                activeFilterBadge.textContent = `Filtro: ${activeTowerFilter}`;
+                activeFilterBadge.classList.remove("hidden");
+            } else {
+                activeFilterBadge.classList.add("hidden");
+            }
+
+            if (list.length === 0) {
+                emptyState.classList.remove("hidden");
+                adminTableBody.innerHTML = "";
+                adminCardsBody.innerHTML = "";
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            // Tabla escritorio
+            adminTableBody.innerHTML = list.map((child, idx) => `
+                <tr class="hover:bg-amber-50/40 transition-colors">
+                    <td class="py-3.5 px-5 text-xs font-bold text-slate-400">${idx + 1}</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">${escapeHTML(child.nombre)}</td>
+                    <td class="py-3.5 px-5">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
+                            ${escapeHTML(child.torre)}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-5 font-bold text-slate-700">Depto. ${escapeHTML(child.departamento)}</td>
+                    <td class="py-3.5 px-5 text-xs text-slate-500">${formatDate(child.createdAt)}</td>
+                    <td class="py-3.5 px-5 text-right space-x-1">
+                        <button
+                            type="button"
+                            data-id="${escapeHTML(child.id)}"
+                            class="edit-row-btn inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold text-pine-800 hover:bg-emerald-50 transition-colors cursor-pointer"
+                        >
+                            Editar
+                        </button>
+                        <button
+                            type="button"
+                            data-id="${escapeHTML(child.id)}"
+                            data-name="${escapeHTML(child.nombre)}"
+                            class="delete-row-btn inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold text-festive-600 hover:bg-red-50 transition-colors cursor-pointer"
+                        >
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+
+            // Tarjetas móvil
+            adminCardsBody.innerHTML = list.map((child, idx) => `
+                <div class="p-4 flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+                            <span class="font-bold text-slate-900 text-sm">${escapeHTML(child.nombre)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="px-2 py-0.5 rounded-md font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
+                                ${escapeHTML(child.torre)}
+                            </span>
+                            <span class="font-bold text-slate-700">Depto. ${escapeHTML(child.departamento)}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400">${formatDate(child.createdAt)}</div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button
+                            type="button"
+                            data-id="${escapeHTML(child.id)}"
+                            class="edit-row-btn p-2 rounded-xl text-pine-800 hover:bg-emerald-50 transition-colors cursor-pointer"
+                            aria-label="Editar registro"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            data-id="${escapeHTML(child.id)}"
+                            data-name="${escapeHTML(child.nombre)}"
+                            class="delete-row-btn p-2 rounded-xl text-festive-600 hover:bg-red-50 transition-colors cursor-pointer"
+                            aria-label="Eliminar registro"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Eventos editar
+            document.querySelectorAll(".edit-row-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = btn.getAttribute("data-id");
+                    const item = allChildren.find(c => String(c.id) === String(id));
+                    if (!item) return;
+                    editIdInput.value = item.id;
+                    editNameInput.value = item.nombre || "";
+                    editTowerInput.value = TOWERS.includes(item.torre) ? item.torre : "Torre 1";
+                    editAptInput.value = item.departamento || "";
+                    editModal.classList.remove("hidden");
+                });
+            });
+
+            // Eventos eliminar
+            document.querySelectorAll(".delete-row-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    pendingDeleteId = btn.getAttribute("data-id");
+                    deleteTargetName.textContent = btn.getAttribute("data-name");
+                    deleteModal.classList.remove("hidden");
+                });
+            });
+        }
+
+        adminSearch.addEventListener("input", renderAdminDashboard);
+        filterAllBtn.addEventListener("click", () => {
+            activeTowerFilter = "TODAS";
+            renderAdminDashboard();
+        });
+
+        cancelEditBtn.addEventListener("click", () => {
+            editModal.classList.add("hidden");
+        });
+
+        editForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id = editIdInput.value;
+            const nombre = editNameInput.value.trim();
+            const torre = editTowerInput.value;
+            const departamento = editAptInput.value.trim();
+            if (!id || !nombre || !departamento) return;
+
+            try {
+                await updateChildRecord({ id, nombre, torre, departamento });
+                editModal.classList.add("hidden");
+                showToast("Registro actualizado correctamente");
+            } catch (err) {
+                showToast(err.message || "No se pudo actualizar el registro", "error");
+            }
+        });
+
+        cancelDeleteBtn.addEventListener("click", () => {
+            pendingDeleteId = null;
+            deleteModal.classList.add("hidden");
+        });
+
+        confirmDeleteBtn.addEventListener("click", async () => {
+            if (!pendingDeleteId) return;
+            try {
+                await deleteChildRecord(pendingDeleteId);
+                showToast("Registro eliminado correctamente");
+            } catch (err) {
+                console.error("Error al eliminar:", err);
+                showToast("No se pudo eliminar el registro.", "error");
+            } finally {
+                pendingDeleteId = null;
+                deleteModal.classList.add("hidden");
+            }
+        });
+
+        // =========================================================================
+        // 7. COPIAR LINK PARA VECINOS Y EXPORTAR EXCEL (.XLSX)
+        // =========================================================================
+        copyNeighborLinkBtn.addEventListener("click", async () => {
+            const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(cleanUrl);
+                } else {
+                    const tempInput = document.createElement("textarea");
+                    tempInput.value = cleanUrl;
+                    tempInput.style.position = "fixed";
+                    tempInput.style.opacity = "0";
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(tempInput);
+                }
+                showToast("¡Link para vecinos copiado al portapapeles!");
+            } catch {
+                showToast("No se pudo copiar automáticamente.", "error");
+            }
+        });
+
+        exportExcelBtn.addEventListener("click", () => {
+            const list = getFilteredChildren();
+            if (list.length === 0) {
+                showToast("No hay registros para exportar a Excel.", "error");
+                return;
+            }
+
+            const dateStr = new Date().toISOString().slice(0, 10);
+
+            // Si SheetJS está disponible generamos un archivo Excel .xlsx real con 2 hojas
+            if (window.XLSX) {
+                const wb = window.XLSX.utils.book_new();
+
+                const rowsData = list.map((item, idx) => ({
+                    "N°": idx + 1,
+                    "Nombre del Niño/a": item.nombre || "",
+                    "Torre": item.torre || "",
+                    "Departamento": item.departamento || "",
+                    "Fecha y Hora de Registro": formatDate(item.createdAt),
+                    "Regalo Entregado": ""
+                }));
+
+                const wsList = window.XLSX.utils.json_to_sheet(rowsData);
+                wsList["!cols"] = [
+                    { wch: 6 },
+                    { wch: 36 },
+                    { wch: 14 },
+                    { wch: 16 },
+                    { wch: 24 },
+                    { wch: 18 }
+                ];
+                window.XLSX.utils.book_append_sheet(wb, wsList, "Niños Inscritos");
+
+                // Segunda hoja: Resumen por Torre
+                const counts = getTowerCounts(allChildren);
+                const summaryData = TOWERS.map(t => ({
+                    "Torre": t,
+                    "Cantidad de Niños": counts[t]
+                }));
+                summaryData.push({
+                    "Torre": "TOTAL CONDOMINIO",
+                    "Cantidad de Niños": allChildren.length
+                });
+
+                const wsSummary = window.XLSX.utils.json_to_sheet(summaryData);
+                wsSummary["!cols"] = [{ wch: 24 }, { wch: 20 }];
+                window.XLSX.utils.book_append_sheet(wb, wsSummary, "Resumen por Torre");
+
+                window.XLSX.writeFile(wb, `Navidad_2026_Lomas_de_la_Luz_${dateStr}.xlsx`);
+                showToast("Archivo Excel (.xlsx) descargado con éxito");
+                return;
+            }
+
+            // Respaldo CSV compatible con Excel si no cargó CDN
+            const BOM = "\uFEFF";
+            const headers = ["N°", "Nombre del Niño/a", "Torre", "Departamento", "Fecha y Hora"];
+            const rows = list.map((item, idx) => [
+                idx + 1,
+                `"${(item.nombre || "").replace(/"/g, '""')}"`,
+                `"${(item.torre || "").replace(/"/g, '""')}"`,
+                `"${(item.departamento || "").replace(/"/g, '""')}"`,
+                `"${formatDate(item.createdAt)}"`
+            ]);
+            const csvContent = BOM + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `Navidad_2026_Lomas_de_la_Luz_${dateStr}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Archivo Excel (CSV) descargado");
+        });
+
+        // =========================================================================
+        // 8. GENERADOR DE PDF ELEGANTE Y NAVIDEÑO (VECTORIAL DE ALTA CALIDAD)
+        // =========================================================================
+
+        /** Limpia caracteres fuera de Latin-1/WinAnsi (como emojis) para evitar símbolos rotos en PDF */
+        function pdfSafeText(str) {
+            return String(str ?? "")
+                .replace(/[\u2013\u2014]/g, "-")
+                .replace(/\u2022/g, "·")
+                .replace(/[^\x20-\x7E\xA0-\xFF]/g, "")
+                .trim();
+        }
+
+        /** Dibuja una Estrella de Belén radiante vectorial en el PDF */
+        function drawPdfBethlehemStar(doc, cx, cy, outerR, innerR, rgb = [253, 224, 71]) {
+            doc.setFillColor(rgb[0], rgb[1], rgb[2]);
+            // Rayos verticales
+            doc.triangle(cx, cy - outerR, cx - innerR, cy, cx + innerR, cy, "F");
+            doc.triangle(cx, cy + outerR, cx - innerR, cy, cx + innerR, cy, "F");
+            // Rayos horizontales
+            doc.triangle(cx - outerR, cy, cx, cy - innerR, cx, cy + innerR, "F");
+            doc.triangle(cx + outerR, cy, cx, cy - innerR, cx, cy + innerR, "F");
+            // Centro luminoso
+            doc.circle(cx, cy, innerR * 1.15, "F");
+        }
+
+        /** Dibuja un Pino Navideño elegante con esferas y estrella dorada */
+        function drawPdfChristmasTree(doc, cx, topY, scale = 1) {
+            const s = scale;
+            // Tronco
+            doc.setFillColor(120, 53, 15);
+            doc.roundedRect(cx - 2.2 * s, topY + 18.5 * s, 4.4 * s, 4.2 * s, 0.7 * s, 0.7 * s, "F");
+
+            // 3 niveles de follaje pino esmeralda
+            doc.setFillColor(22, 101, 52);
+            doc.triangle(cx, topY + 7.5 * s, cx - 10.5 * s, topY + 19.5 * s, cx + 10.5 * s, topY + 19.5 * s, "F");
+            doc.setFillColor(21, 128, 61);
+            doc.triangle(cx, topY + 4.2 * s, cx - 8.4 * s, topY + 14.5 * s, cx + 8.4 * s, topY + 14.5 * s, "F");
+            doc.setFillColor(22, 163, 74);
+            doc.triangle(cx, topY + 1.2 * s, cx - 6.2 * s, topY + 9.8 * s, cx + 6.2 * s, topY + 9.8 * s, "F");
+
+            // Guirnalda dorada sutil y esferas
+            doc.setFillColor(220, 38, 38);
+            doc.circle(cx - 3.2 * s, topY + 8.5 * s, 1.05 * s, "F");
+            doc.circle(cx + 4.2 * s, topY + 13.2 * s, 1.15 * s, "F");
+            doc.circle(cx - 5.2 * s, topY + 17.2 * s, 1.15 * s, "F");
+
+            doc.setFillColor(253, 224, 71);
+            doc.circle(cx + 2.4 * s, topY + 7.6 * s, 0.95 * s, "F");
+            doc.circle(cx - 1.5 * s, topY + 12.8 * s, 1.05 * s, "F");
+            doc.circle(cx + 5.6 * s, topY + 17.5 * s, 1.05 * s, "F");
+
+            doc.setFillColor(125, 211, 252);
+            doc.circle(cx + 0.8 * s, topY + 16.8 * s, 1.0 * s, "F");
+
+            // Estrella coronando el árbol
+            drawPdfBethlehemStar(doc, cx, topY + 0.6 * s, 3.2 * s, 0.85 * s, [253, 224, 71]);
+        }
+
+        /** Dibuja esferas colgantes de lujo a la derecha del banner */
+        function drawPdfHangingOrnaments(doc, baseX, topY) {
+            // Hilos dorados
+            doc.setDrawColor(253, 230, 138);
+            doc.setLineWidth(0.35);
+            doc.line(baseX, topY, baseX, topY + 9);
+            doc.line(baseX + 10, topY, baseX + 10, topY + 14);
+
+            // Esfera 1: Rojo carmesí con casquillo dorado
+            doc.setFillColor(245, 158, 11);
+            doc.rect(baseX - 1.4, topY + 8.3, 2.8, 1.5, "F");
+            doc.setFillColor(220, 38, 38);
+            doc.circle(baseX, topY + 13.8, 4.3, "F");
+            doc.setDrawColor(253, 230, 138);
+            doc.setLineWidth(0.4);
+            doc.line(baseX - 3.8, topY + 13.8, baseX + 3.8, topY + 13.8);
+            doc.setFillColor(255, 255, 255);
+            doc.circle(baseX - 1.5, topY + 12.1, 0.85, "F");
+
+            // Esfera 2: Dorado imperial
+            doc.setFillColor(253, 230, 138);
+            doc.rect(baseX + 8.7, topY + 13.3, 2.6, 1.4, "F");
+            doc.setFillColor(217, 119, 6);
+            doc.circle(baseX + 10, topY + 18.4, 3.9, "F");
+            doc.setFillColor(254, 240, 138);
+            doc.circle(baseX + 8.7, topY + 16.9, 0.8, "F");
+        }
+
+        /** Dibuja un ramillete de muérdago/acebo vectorial */
+        function drawPdfHolly(doc, cx, cy) {
+            doc.setFillColor(22, 128, 61);
+            doc.triangle(cx, cy, cx - 4.2, cy - 1.8, cx - 2.6, cy + 1.4, "F");
+            doc.setFillColor(21, 101, 52);
+            doc.triangle(cx, cy, cx + 4.2, cy - 1.8, cx + 2.6, cy + 1.4, "F");
+            doc.setFillColor(220, 38, 38);
+            doc.circle(cx, cy - 0.5, 0.95, "F");
+            doc.circle(cx - 0.9, cy + 0.7, 0.85, "F");
+            doc.circle(cx + 0.9, cy + 0.7, 0.85, "F");
+        }
+
+        /** Dibuja el marco doble navideño y pie de página en cada hoja */
+        function drawPdfPageDecoration(doc, pageNumber, totalPages) {
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+
+            // Marco exterior Verde Pino Profundo
+            doc.setDrawColor(15, 56, 46);
+            doc.setLineWidth(0.9);
+            doc.roundedRect(6.5, 6.5, pageW - 13, pageH - 13, 3, 3, "S");
+
+            // Marco interior Dorado Metálico
+            doc.setDrawColor(212, 175, 55);
+            doc.setLineWidth(0.35);
+            doc.roundedRect(8.5, 8.5, pageW - 17, pageH - 17, 2.2, 2.2, "S");
+
+            // Estrellas doradas de esquina
+            const corners = [
+                [11.2, 11.2],
+                [pageW - 11.2, 11.2],
+                [11.2, pageH - 11.2],
+                [pageW - 11.2, pageH - 11.2]
+            ];
+            for (const [cx, cy] of corners) {
+                drawPdfBethlehemStar(doc, cx, cy, 2.1, 0.55, [212, 175, 55]);
+            }
+
+            // Línea divisoria del pie de página
+            const footerY = pageH - 15.5;
+            doc.setDrawColor(212, 175, 55);
+            doc.setLineWidth(0.3);
+            doc.line(14, footerY - 3.5, pageW - 14, footerY - 3.5);
+
+            // Acebo navideño y mensaje institucional
+            drawPdfHolly(doc, 18, footerY);
+            doc.setFont("times", "italic");
+            doc.setFontSize(9);
+            doc.setTextColor(15, 56, 46);
+            doc.text("¡Feliz Navidad y Próspero Año Nuevo!  |  Condominio Lomas de la Luz 2026", 25, footerY + 0.8);
+
+            // Numeración de página
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(8);
+            doc.setTextColor(120, 113, 108);
+            doc.text(`Página ${pageNumber} de ${totalPages}`, pageW - 14, footerY + 0.8, { align: "right" });
+        }
+
+        exportPdfBtn.addEventListener("click", () => {
+            const list = getFilteredChildren();
+            if (list.length === 0) {
+                showToast("No hay registros para generar el PDF navideño.", "error");
+                return;
+            }
+
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast("La librería de PDF aún se está cargando. Intenta en un segundo.", "error");
+                return;
+            }
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+                const pageW = doc.internal.pageSize.getWidth();
+
+                // =============================================================
+                // 1. BANNER REAL NAVIDEÑO (PÁGINA 1)
+                // =============================================================
+                const bx = 13.5;
+                const by = 13.5;
+                const bw = pageW - 27;
+                const bh = 35;
+
+                // Fondo Verde Pino Imperial
+                doc.setFillColor(12, 45, 38);
+                doc.roundedRect(bx, by, bw, bh, 3.5, 3.5, "F");
+
+                // Cinta superior Rojo Terciopelo Navideño
+                doc.setFillColor(175, 24, 24);
+                doc.roundedRect(bx, by, bw, 7.5, 3.5, 3.5, "F");
+                doc.rect(bx, by + 4, bw, 3.5, "F");
+
+                // Filete dorado bajo la cinta roja
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.5);
+                doc.line(bx, by + 7.5, bx + bw, by + 7.5);
+
+                // Borde dorado alrededor del banner
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.55);
+                doc.roundedRect(bx, by, bw, bh, 3.5, 3.5, "S");
+
+                // Copos de nieve suaves dentro del banner
+                const snowDots = [
+                    [39, 17, 0.5], [52, 24, 0.7], [46, 42, 0.55], [68, 19, 0.45],
+                    [142, 18, 0.5], [156, 25, 0.65], [148, 43, 0.5], [165, 40, 0.6]
+                ];
+                doc.setFillColor(254, 243, 199);
+                for (const [sx, sy, sr] of snowDots) {
+                    doc.circle(sx, sy, sr, "F");
+                }
+
+                // Texto en cinta roja superior
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(7.8);
+                doc.setTextColor(254, 240, 138);
+                doc.text("CONDOMINIO LOMAS DE LA LUZ   |   CELEBRACIÓN DE NAVIDAD 2026", pageW / 2, by + 5.1, { align: "center" });
+
+                // Ilustraciones vectoriales: Árbol navideño a la izquierda y esferas a la derecha
+                drawPdfChristmasTree(doc, bx + 15.5, by + 10.5, 0.98);
+                drawPdfHangingOrnaments(doc, bx + bw - 22, by + 7.6);
+
+                // Título Principal Elegante
+                doc.setFont("times", "bold");
+                doc.setFontSize(19.5);
+                doc.setTextColor(255, 255, 255);
+                doc.text("Nómina Oficial de Niños Inscritos", pageW / 2, by + 20.5, { align: "center" });
+
+                // Subtítulo Dorado Cálido
+                doc.setFont("times", "italic");
+                doc.setFontSize(10.5);
+                doc.setTextColor(253, 230, 138);
+                doc.text("Registro navideño de familias para entrega de regalos y sorpresas", pageW / 2, by + 27.2, { align: "center" });
+
+                // Línea decorativa central pequeña en el banner
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.35);
+                doc.line(pageW / 2 - 26, by + 30.8, pageW / 2 + 26, by + 30.8);
+                drawPdfBethlehemStar(doc, pageW / 2, by + 30.8, 1.7, 0.45, [253, 224, 71]);
+
+                // =============================================================
+                // 2. TARJETAS DE RESUMEN POR TORRE (8 CAJAS ELEGANTES)
+                // =============================================================
+                const counts = getTowerCounts(allChildren);
+                const kpiY = 52.5;
+                const gap = 2.0;
+                const boxW = (bw - gap * 7) / 8;
+                const boxH = 13.5;
+
+                const summaryItems = [
+                    { label: "TOTAL", value: allChildren.length, highlight: true },
+                    ...TOWERS.map((t, i) => ({ label: `TORRE ${i + 1}`, value: counts[t], highlight: activeTowerFilter === t }))
+                ];
+
+                summaryItems.forEach((item, idx) => {
+                    const x = bx + idx * (boxW + gap);
+                    if (item.highlight) {
+                        doc.setFillColor(153, 27, 27);
+                        doc.setDrawColor(212, 175, 55);
+                        doc.setLineWidth(0.45);
+                        doc.roundedRect(x, kpiY, boxW, boxH, 2, 2, "FD");
+
+                        doc.setFont("helvetica", "bold");
+                        doc.setFontSize(6.5);
+                        doc.setTextColor(253, 230, 138);
+                        doc.text(item.label, x + boxW / 2, kpiY + 4.5, { align: "center" });
+
+                        doc.setFont("helvetica", "bold");
+                        doc.setFontSize(11.5);
+                        doc.setTextColor(255, 255, 255);
+                        doc.text(String(item.value), x + boxW / 2, kpiY + 10.8, { align: "center" });
+                    } else {
+                        doc.setFillColor(255, 251, 235);
+                        doc.setDrawColor(228, 201, 126);
+                        doc.setLineWidth(0.3);
+                        doc.roundedRect(x, kpiY, boxW, boxH, 2, 2, "FD");
+
+                        doc.setFont("helvetica", "bold");
+                        doc.setFontSize(6.5);
+                        doc.setTextColor(120, 113, 108);
+                        doc.text(item.label, x + boxW / 2, kpiY + 4.5, { align: "center" });
+
+                        doc.setFont("helvetica", "bold");
+                        doc.setFontSize(11);
+                        doc.setTextColor(15, 56, 46);
+                        doc.text(String(item.value), x + boxW / 2, kpiY + 10.8, { align: "center" });
+                    }
+                });
+
+                // =============================================================
+                // 3. BARRA INFORMATIVA DE EMISIÓN Y FILTRO
+                // =============================================================
+                const metaY = 71;
+                const nowFormatted = formatDate(new Date().toISOString());
+                const filterDesc = activeTowerFilter === "TODAS"
+                    ? `Vista: Todas las Torres (${list.length} niños/as)`
+                    : `Filtro activo: ${activeTowerFilter} (${list.length} niños/as)`;
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.5);
+                doc.setTextColor(15, 56, 46);
+                doc.text(pdfSafeText(filterDesc), bx, metaY);
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text(pdfSafeText(`Emitido: ${nowFormatted}`), bx + bw, metaY, { align: "right" });
+
+                // =============================================================
+                // 4. TABLA NAVIDEÑA ESTILIZADA CON RECUADRO DE ENTREGA
+                // =============================================================
+                const tableBody = list.map((child, index) => [
+                    String(index + 1),
+                    pdfSafeText(child.nombre) || "-",
+                    pdfSafeText(child.torre) || "-",
+                    `Depto. ${pdfSafeText(child.departamento) || "-"}`,
+                    pdfSafeText(formatDate(child.createdAt)),
+                    "" // Columna con casilla de chequeo dibujada vectorialmente
+                ]);
+
+                doc.autoTable({
+                    startY: 74,
+                    margin: { top: 16, right: 13.5, bottom: 22, left: 13.5 },
+                    head: [["N°", "Nombre Completo del Niño / Niña", "Torre", "Departamento", "Fecha Registro", "Entrega"]],
+                    body: tableBody,
+                    theme: "grid",
+                    styles: {
+                        font: "helvetica",
+                        fontSize: 9,
+                        cellPadding: { top: 3.2, right: 3, bottom: 3.2, left: 3 },
+                        textColor: [30, 41, 59],
+                        lineColor: [236, 223, 193],
+                        lineWidth: 0.25,
+                        valign: "middle"
+                    },
+                    headStyles: {
+                        fillColor: [15, 56, 46],
+                        textColor: [254, 243, 199],
+                        fontStyle: "bold",
+                        fontSize: 8.5,
+                        halign: "center",
+                        lineColor: [212, 175, 55],
+                        lineWidth: 0.35
+                    },
+                    alternateRowStyles: {
+                        fillColor: [255, 252, 242]
+                    },
+                    columnStyles: {
+                        0: { cellWidth: 11, halign: "center", fontStyle: "bold", textColor: [153, 27, 27] },
+                        1: { cellWidth: "auto", halign: "left", fontStyle: "bold", textColor: [15, 23, 42] },
+                        2: { cellWidth: 23, halign: "center", fontStyle: "bold", textColor: [22, 101, 52] },
+                        3: { cellWidth: 26, halign: "center", fontStyle: "bold" },
+                        4: { cellWidth: 34, halign: "center", fontSize: 8, textColor: [100, 116, 139] },
+                        5: { cellWidth: 19, halign: "center" }
+                    },
+                    didDrawCell: (data) => {
+                        // Dibuja casilla dorada elegante para marcar la entrega del regalo
+                        if (data.section === "body" && data.column.index === 5) {
+                            const size = 4.2;
+                            const sqX = data.cell.x + (data.cell.width - size) / 2;
+                            const sqY = data.cell.y + (data.cell.height - size) / 2;
+                            doc.setDrawColor(180, 145, 55);
+                            doc.setLineWidth(0.35);
+                            doc.setFillColor(255, 255, 255);
+                            doc.roundedRect(sqX, sqY, size, size, 0.8, 0.8, "FD");
+                        }
+                    }
+                });
+
+                // Nota cálida de cierre al final del listado si queda espacio en la última hoja
+                const finalY = doc.lastAutoTable.finalY || 120;
+                const pageH = doc.internal.pageSize.getHeight();
+                if (finalY + 28 < pageH - 18) {
+                    const boxCloseY = finalY + 7;
+                    doc.setFillColor(255, 251, 235);
+                    doc.setDrawColor(212, 175, 55);
+                    doc.setLineWidth(0.35);
+                    doc.roundedRect(bx, boxCloseY, bw, 13, 2.5, 2.5, "FD");
+
+                    drawPdfBethlehemStar(doc, bx + 7, boxCloseY + 6.5, 2.2, 0.55, [217, 119, 6]);
+                    drawPdfBethlehemStar(doc, bx + bw - 7, boxCloseY + 6.5, 2.2, 0.55, [217, 119, 6]);
+
+                    doc.setFont("times", "italic");
+                    doc.setFontSize(10);
+                    doc.setTextColor(15, 56, 46);
+                    doc.text(
+                        "Que la magia, la unión y la alegría de esta Navidad iluminen cada hogar de Condominio Lomas de la Luz.",
+                        pageW / 2,
+                        boxCloseY + 7.6,
+                        { align: "center" }
+                    );
+                }
+
+                // =============================================================
+                // 5. APLICAR MARCO DE LUJO Y PIE DE PÁGINA A TODAS LAS HOJAS
+                // =============================================================
+                const totalPages = doc.internal.getNumberOfPages();
+                for (let p = 1; p <= totalPages; p++) {
+                    doc.setPage(p);
+                    drawPdfPageDecoration(doc, p, totalPages);
+                }
+
+                const dateStr = new Date().toISOString().slice(0, 10);
+                const suffix = activeTowerFilter === "TODAS" ? "Completa" : activeTowerFilter.replace(/\s+/g, "_");
+                doc.save(`Nomina_Navidad_2026_Lomas_de_la_Luz_${suffix}_${dateStr}.pdf`);
+                showToast("🎄 PDF Navideño descargado con éxito");
+            } catch (err) {
+                console.error("Error al generar PDF:", err);
+                showToast("Ocurrió un error al generar el PDF.", "error");
+            }
+        });
+
+        // =========================================================================
+        // 9. ARRANQUE INICIAL
+        // =========================================================================
+        async function initApp() {
+            initSnowCanvas();
+            buildTowerSelector();
+            await initPersistence();
+            await checkAdminUrlTrigger();
+        }
+
+        if (document.readyState === "loading") {
+            window.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>

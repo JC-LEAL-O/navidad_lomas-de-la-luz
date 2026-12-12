@@ -1,0 +1,12 @@
+{
+  "name": "navidad-lomas-de-la-luz-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Registro Navideño 2026 - Condominio Lomas de la Luz con Panel Admin, Excel y PDF Navideño",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  }
+}

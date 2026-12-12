@@ -13,17 +13,45 @@ const VALID_TOWERS = [
 const REDIS_HASH_KEY = 'navidad_lomas_2026:registros';
 
 // ============================================================================
-// 1. DETECCIÓN AUTOMÁTICA DE BASE DE DATOS EN VERCEL (POSTGRES O REDIS/KV)
+// 1. DETECCIÓN AUTOMÁTICA DE BASE DE DATOS EN VERCEL (PRIORIDAD: NEON POSTGRES)
 // ============================================================================
 function getPostgresUrl() {
-  return (
+  const direct = (
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
-    process.env.POSTGRES_PRISMA_URL ||
+    process.env.DATABASE_URL_UNPOOLED ||
     process.env.POSTGRES_URL_NON_POOLING ||
+    process.env.POSTGRES_PRISMA_URL ||
     process.env.NEON_DATABASE_URL ||
     ''
   ).trim();
+  if (direct) return direct;
+
+  // Buscar cualquier variable con prefijo personalizado de Neon/Postgres en Vercel
+  for (const [key, val] of Object.entries(process.env)) {
+    const v = String(val || '').trim();
+    if (
+      (key.endsWith('_DATABASE_URL') || key.endsWith('_POSTGRES_URL')) &&
+      /^postgres(ql)?:\/\//i.test(v)
+    ) {
+      return v;
+    }
+  }
+  return '';
+}
+
+function sanitizePostgresUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    // Eliminar parámetros de URL que PgBouncer / postgres driver no aceptan como startup params
+    parsed.searchParams.delete('channel_binding');
+    parsed.searchParams.delete('pgbouncer');
+    parsed.searchParams.delete('sslmode');
+    parsed.searchParams.delete('sslnegotiation');
+    return parsed.toString();
+  } catch (_) {
+    return rawUrl;
+  }
 }
 
 function getRedisConfig() {
@@ -51,11 +79,12 @@ let sqlClient = null;
 let schemaReady = false;
 
 function getSql() {
-  const url = getPostgresUrl();
-  if (!url) return null;
+  const rawUrl = getPostgresUrl();
+  if (!rawUrl) return null;
   if (!sqlClient) {
-    const isLocal = /localhost|127\.0\.0\.1/.test(url);
-    sqlClient = postgres(url, {
+    const cleanUrl = sanitizePostgresUrl(rawUrl);
+    const isLocal = /localhost|127\.0\.0\.1/.test(cleanUrl);
+    sqlClient = postgres(cleanUrl, {
       ssl: isLocal ? false : 'require',
       max: 3,
       idle_timeout: 20,

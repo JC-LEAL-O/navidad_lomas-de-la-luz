@@ -822,6 +822,7 @@
 
         // Estado global
         let storageMode = "local"; // "vercel-api" | "firebase" | "local"
+        let localDiagnostic = ""; // "" | "needs-redeploy" | "api-missing"
         let cloudProviderName = "";
         let db = null;
         let firestoreMod = null;
@@ -1166,14 +1167,20 @@
             // 2) Verificar API Serverless de Vercel (/api/registros?action=status)
             try {
                 const resp = await fetch("/api/registros?action=status", { cache: "no-store" });
-                if (resp.ok) {
+                const contentType = (resp.headers.get("content-type") || "").toLowerCase();
+                if (resp.ok && contentType.includes("application/json")) {
                     const statusData = await resp.json();
                     if (statusData && statusData.cloudConfigured) {
                         storageMode = "vercel-api";
-                        cloudProviderName = statusData.provider === "postgres" ? "PostgreSQL" : "Vercel KV / Redis";
+                        localDiagnostic = "";
+                        cloudProviderName = statusData.provider === "postgres" ? "Neon PostgreSQL" : "Vercel KV / Redis";
                         updateDbStatusBanner();
                         return;
+                    } else {
+                        localDiagnostic = "needs-redeploy";
                     }
+                } else if (window.location.protocol.startsWith("http")) {
+                    localDiagnostic = "api-missing";
                 }
             } catch (_) {
                 // Ejecutándose como archivo estático local sin servidor
@@ -1203,12 +1210,28 @@
                         <span>Conectado a la Nube (Firebase) &mdash; Actualización en tiempo real</span>
                     </div>
                 `;
+            } else if (localDiagnostic === "api-missing") {
+                dbStatusBanner.className = "px-5 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2 border-b bg-red-50 text-red-900 border-red-200/80";
+                dbStatusBanner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                        <span>Falta subir la carpeta <strong>api/registros.js</strong> y <strong>package.json</strong> a tu repositorio de GitHub para activar Neon</span>
+                    </div>
+                `;
+            } else if (localDiagnostic === "needs-redeploy") {
+                dbStatusBanner.className = "px-5 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2 border-b bg-amber-50 text-amber-900 border-amber-200/80";
+                dbStatusBanner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span>API lista &mdash; Si ya conectaste <strong>Neon</strong> en Storage, ve a <strong>Deployments &rarr; &#8943; &rarr; Redeploy</strong> en Vercel para activar la sincronización</span>
+                    </div>
+                `;
             } else {
                 dbStatusBanner.className = "px-5 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2 border-b bg-amber-50 text-amber-900 border-amber-200/80";
                 dbStatusBanner.innerHTML = `
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                        <span>Modo Prueba Local &mdash; En Vercel ve a la pestaña <strong>Storage &rarr; Create Database (Neon Postgres)</strong> para recibir datos de otros celulares</span>
+                        <span>Modo Prueba Local &mdash; En Vercel ve a la pestaña <strong>Storage &rarr; Create Database (Neon Postgres)</strong> y haz <strong>Redeploy</strong></span>
                     </div>
                 `;
             }
@@ -1254,18 +1277,31 @@
         }
 
         async function addChildRecord({ nombre, torre, departamento }) {
-            if (storageMode === "vercel-api") {
-                const resp = await fetch("/api/registros", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ nombre, torre, departamento })
-                });
-                const data = await resp.json();
-                if (!resp.ok || !data.ok) {
-                    throw new Error(data.error || "No se pudo guardar en la nube");
+            // Si estamos en web (http/https) y no en Firebase, siempre intentar guardar en /api/registros primero
+            if (storageMode === "vercel-api" || (storageMode !== "firebase" && window.location.protocol.startsWith("http"))) {
+                try {
+                    const resp = await fetch("/api/registros", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ nombre, torre, departamento })
+                    });
+                    const contentType = (resp.headers.get("content-type") || "").toLowerCase();
+                    if (contentType.includes("application/json")) {
+                        const data = await resp.json();
+                        if (resp.ok && data.ok) {
+                            storageMode = "vercel-api";
+                            cloudProviderName = data.provider === "postgres" ? "Neon PostgreSQL" : "Vercel KV / Redis";
+                            updateDbStatusBanner();
+                            if (isAdminLoggedIn) await fetchCloudRecords();
+                            return;
+                        }
+                        if (data.code !== "NO_CLOUD_DB") {
+                            throw new Error(data.error || "No se pudo guardar en la nube");
+                        }
+                    }
+                } catch (err) {
+                    if (storageMode === "vercel-api") throw err;
                 }
-                if (isAdminLoggedIn) await fetchCloudRecords();
-                return;
             }
 
             const payload = {

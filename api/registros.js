@@ -101,10 +101,16 @@ async function ensurePostgresSchema(sql) {
     CREATE TABLE IF NOT EXISTS registros_navidad_lomas (
       id TEXT PRIMARY KEY,
       nombre TEXT NOT NULL,
+      edad TEXT NOT NULL DEFAULT '',
       torre TEXT NOT NULL,
       departamento TEXT NOT NULL,
       created_at TEXT NOT NULL
     )
+  `;
+  // Migración automática sin pérdida de datos si la tabla ya existía antes
+  await sql`
+    ALTER TABLE registros_navidad_lomas
+    ADD COLUMN IF NOT EXISTS edad TEXT NOT NULL DEFAULT ''
   `;
   await sql`
     CREATE INDEX IF NOT EXISTS idx_navidad_lomas_created
@@ -141,13 +147,14 @@ async function listRecords(provider) {
     const sql = getSql();
     await ensurePostgresSchema(sql);
     const rows = await sql`
-      SELECT id, nombre, torre, departamento, created_at
+      SELECT id, nombre, edad, torre, departamento, created_at
       FROM registros_navidad_lomas
       ORDER BY created_at DESC
     `;
     return rows.map((r) => ({
       id: r.id,
       nombre: r.nombre,
+      edad: r.edad ?? '',
       torre: r.torre,
       departamento: r.departamento,
       createdAt: r.created_at
@@ -186,8 +193,8 @@ async function createRecord(provider, record) {
     const sql = getSql();
     await ensurePostgresSchema(sql);
     await sql`
-      INSERT INTO registros_navidad_lomas (id, nombre, torre, departamento, created_at)
-      VALUES (${record.id}, ${record.nombre}, ${record.torre}, ${record.departamento}, ${record.createdAt})
+      INSERT INTO registros_navidad_lomas (id, nombre, edad, torre, departamento, created_at)
+      VALUES (${record.id}, ${record.nombre}, ${record.edad}, ${record.torre}, ${record.departamento}, ${record.createdAt})
     `;
     return record;
   }
@@ -207,6 +214,7 @@ async function updateRecord(provider, record) {
     await sql`
       UPDATE registros_navidad_lomas
       SET nombre = ${record.nombre},
+          edad = ${record.edad},
           torre = ${record.torre},
           departamento = ${record.departamento}
       WHERE id = ${record.id}
@@ -358,6 +366,7 @@ module.exports = async function handler(req, res) {
 
       // Registro público enviado por un vecino
       const nombre = cleanText(body.nombre, 120);
+      const edadRaw = cleanText(body.edad, 20);
       const torre = cleanText(body.torre, 30);
       const departamento = cleanText(body.departamento, 30);
 
@@ -365,6 +374,13 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({
           ok: false,
           error: 'Por favor, ingresa el nombre completo del niño o niña.'
+        });
+      }
+      const edadNum = Number(edadRaw);
+      if (edadRaw === '' || !Number.isInteger(edadNum) || edadNum < 0 || edadNum > 18) {
+        return res.status(400).json({
+          ok: false,
+          error: 'Por favor, ingresa una edad válida (de 0 a 18 años).'
         });
       }
       if (!VALID_TOWERS.includes(torre)) {
@@ -391,6 +407,7 @@ module.exports = async function handler(req, res) {
       const record = {
         id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
         nombre,
+        edad: String(edadNum),
         torre,
         departamento,
         createdAt: new Date().toISOString()
@@ -417,13 +434,21 @@ module.exports = async function handler(req, res) {
 
       const id = cleanText(body.id, 80);
       const nombre = cleanText(body.nombre, 120);
+      const edadRaw = cleanText(body.edad, 20);
       const torre = cleanText(body.torre, 30);
       const departamento = cleanText(body.departamento, 30);
 
-      if (!id || !nombre || !VALID_TOWERS.includes(torre) || !departamento) {
+      const edadNum = edadRaw === '' ? '' : Number(edadRaw);
+      if (
+        !id ||
+        !nombre ||
+        !VALID_TOWERS.includes(torre) ||
+        !departamento ||
+        (edadRaw !== '' && (!Number.isInteger(edadNum) || edadNum < 0 || edadNum > 18))
+      ) {
         return res.status(400).json({
           ok: false,
-          error: 'Datos incompletos para actualizar el registro.'
+          error: 'Datos incompletos o edad inválida para actualizar el registro.'
         });
       }
 
@@ -431,7 +456,13 @@ module.exports = async function handler(req, res) {
         return res.status(503).json({ ok: false, code: 'NO_CLOUD_DB' });
       }
 
-      const updated = await updateRecord(provider, { id, nombre, torre, departamento });
+      const updated = await updateRecord(provider, {
+        id,
+        nombre,
+        edad: edadRaw === '' ? '' : String(edadNum),
+        torre,
+        departamento
+      });
       return res.status(200).json({ ok: true, item: updated });
     }
 

@@ -14,10 +14,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 
-    <!-- Librerías para Exportación Excel (.xlsx) y PDF Navideño Elegante -->
+    <!-- Librerías para Exportación Excel (.xlsx), PDF Navideño Elegante y Código QR -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 
     <!-- Configuración de colores y tipografías personalizadas -->
     <script>
@@ -366,6 +367,29 @@
                             >
                         </div>
 
+                        <!-- 2. Edad del niño o niña -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="child-age" class="block font-display text-sm font-semibold text-pine-800">
+                                    🎂 Edad del niño o niña <span class="text-festive-600">*</span>
+                                </label>
+                                <span class="text-[11px] font-semibold text-slate-500">0 si tiene meses</span>
+                            </div>
+                            <input
+                                type="number"
+                                id="child-age"
+                                name="child-age"
+                                required
+                                min="0"
+                                max="18"
+                                step="1"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                placeholder="Ej: 6"
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-200/80 bg-amber-50/30 text-slate-900 placeholder-slate-400 text-base font-semibold focus:outline-none focus:bg-white focus:border-pine-700 focus:ring-4 focus:ring-pine-800/10 transition-all"
+                            >
+                        </div>
+
                         <!-- 2. Selector visual táctil de Torre (1 al 7) -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -436,6 +460,10 @@
                             <div class="flex justify-between items-center text-sm gap-2">
                                 <span class="text-slate-600 font-semibold">Niño/a:</span>
                                 <span id="summary-name" class="font-bold text-pine-900 text-right"></span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm border-t border-emerald-200/70 pt-2">
+                                <span class="text-slate-600 font-semibold">Edad:</span>
+                                <span id="summary-age" class="font-bold text-pine-800"></span>
                             </div>
                             <div class="flex justify-between items-center text-sm border-t border-emerald-200/70 pt-2">
                                 <span class="text-slate-600 font-semibold">Ubicación:</span>
@@ -528,7 +556,19 @@
                         <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                         </svg>
-                        Copiar link vecinos
+                        Copiar link
+                    </button>
+
+                    <!-- Botón Código QR para Vecinos (WhatsApp + Afiche Ascensores) -->
+                    <button
+                        type="button"
+                        id="open-qr-btn"
+                        class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-pine-950 text-sm font-extrabold transition-all flex items-center gap-1.5 shadow-sm border border-gold-300 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 text-pine-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                        </svg>
+                        Código QR
                     </button>
 
                     <!-- Botón Descargar Excel (.xlsx) -->
@@ -634,6 +674,7 @@
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-extrabold">
                                     <th class="py-3.5 px-5 w-14">#</th>
                                     <th class="py-3.5 px-5">Nombre del Niño/a</th>
+                                    <th class="py-3.5 px-5">Edad</th>
                                     <th class="py-3.5 px-5">Torre</th>
                                     <th class="py-3.5 px-5">Depto.</th>
                                     <th class="py-3.5 px-5">Fecha / Hora</th>
@@ -743,6 +784,10 @@
                     <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
                 </div>
                 <div>
+                    <label for="edit-age" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Edad (años, 0 si es bebé)</label>
+                    <input type="number" id="edit-age" min="0" max="18" step="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
+                </div>
+                <div>
                     <label for="edit-tower" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Torre</label>
                     <select id="edit-tower" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
                         <option value="Torre 1">Torre 1</option>
@@ -767,6 +812,59 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL: CÓDIGO QR PARA VECINOS (WHATSAPP Y AFICHE PDF)  -->
+    <!-- ====================================================== -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-pine-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 fade-up border-2 border-gold-400/60 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-pine-900 text-gold-300 flex items-center justify-center text-xl shadow">
+                        🎄
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-pine-900 leading-tight">Código QR para Vecinos</h3>
+                        <p class="text-[11px] text-slate-500 font-semibold">Permanente, gratis y sin límite de escaneos</p>
+                    </div>
+                </div>
+                <button type="button" id="close-qr-modal" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Vista previa del QR -->
+            <div class="candy-cane-border p-[4px] rounded-2xl mx-auto max-w-[250px] my-3">
+                <div class="bg-white rounded-[13px] p-3 flex flex-col items-center">
+                    <canvas id="qr-preview-canvas" width="520" height="520" class="w-52 h-52 rounded-lg"></canvas>
+                </div>
+            </div>
+
+            <p id="qr-target-url" class="text-center text-xs font-bold text-pine-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3 break-all mb-4"></p>
+
+            <div class="space-y-2.5">
+                <button
+                    type="button"
+                    id="download-qr-png-btn"
+                    class="w-full py-3 px-4 rounded-xl bg-pine-900 hover:bg-pine-800 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>📲</span>
+                    <span>Descargar Tarjeta QR para WhatsApp (.PNG)</span>
+                </button>
+
+                <button
+                    type="button"
+                    id="download-qr-pdf-btn"
+                    class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-festive-700 via-festive-600 to-festive-700 hover:from-festive-800 hover:to-festive-800 text-white font-bold text-sm shadow-md border border-gold-400 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>🖨️</span>
+                    <span>Descargar Afiche PDF para Ascensores / Torres</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -815,6 +913,7 @@
         };
 
         const DEFAULT_ADMIN_PASSWORD = "navidad2026";
+        const OFFICIAL_NEIGHBOR_URL = "https://navidad-lomas-de-la-luz.vercel.app/";
         const COLLECTION_NAME = "ninos_lomas_de_la_luz";
         const LOCAL_STORAGE_KEY = "navidad_lomas_de_la_luz_2026";
         const SESSION_PASS_KEY = "navidad_lomas_admin_pass_2026";
@@ -838,6 +937,7 @@
         const adminView = document.getElementById("admin-view");
         const registrationForm = document.getElementById("registration-form");
         const childNameInput = document.getElementById("child-name");
+        const childAgeInput = document.getElementById("child-age");
         const childTowerInput = document.getElementById("child-tower");
         const childAptInput = document.getElementById("child-apt");
         const towerGrid = document.getElementById("tower-grid");
@@ -849,6 +949,7 @@
         const successScreen = document.getElementById("success-screen");
         const confettiAnchor = document.getElementById("confetti-anchor");
         const summaryName = document.getElementById("summary-name");
+        const summaryAge = document.getElementById("summary-age");
         const summaryLocation = document.getElementById("summary-location");
         const registerAnotherBtn = document.getElementById("register-another-btn");
 
@@ -856,6 +957,7 @@
         const refreshDataBtn = document.getElementById("refresh-data-btn");
         const refreshIcon = document.getElementById("refresh-icon");
         const copyNeighborLinkBtn = document.getElementById("copy-neighbor-link-btn");
+        const openQrBtn = document.getElementById("open-qr-btn");
         const exportExcelBtn = document.getElementById("export-excel-btn");
         const exportPdfBtn = document.getElementById("export-pdf-btn");
         const backToFormBtn = document.getElementById("back-to-form-btn");
@@ -881,6 +983,7 @@
         const editForm = document.getElementById("edit-form");
         const editIdInput = document.getElementById("edit-id");
         const editNameInput = document.getElementById("edit-name");
+        const editAgeInput = document.getElementById("edit-age");
         const editTowerInput = document.getElementById("edit-tower");
         const editAptInput = document.getElementById("edit-apt");
         const cancelEditBtn = document.getElementById("cancel-edit-btn");
@@ -889,6 +992,13 @@
         const deleteTargetName = document.getElementById("delete-target-name");
         const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
         const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+        const qrModal = document.getElementById("qr-modal");
+        const closeQrModalBtn = document.getElementById("close-qr-modal");
+        const qrPreviewCanvas = document.getElementById("qr-preview-canvas");
+        const qrTargetUrlLabel = document.getElementById("qr-target-url");
+        const downloadQrPngBtn = document.getElementById("download-qr-png-btn");
+        const downloadQrPdfBtn = document.getElementById("download-qr-pdf-btn");
 
         // =========================================================================
         // 1. NIEVE MÁGICA MULTICAPA (COPOS CRISTALINOS + ESTRELLAS TITILANTES)
@@ -1089,6 +1199,16 @@
             });
         }
 
+        function formatAge(edad) {
+            const raw = String(edad ?? "").trim();
+            if (raw === "") return "-";
+            const num = Number(raw);
+            if (Number.isNaN(num)) return raw;
+            if (num === 0) return "Menor de 1 año";
+            if (num === 1) return "1 año";
+            return `${num} años`;
+        }
+
         // =========================================================================
         // 2. SELECTOR TÁCTIL DE TORRES (1 AL 7)
         // =========================================================================
@@ -1276,14 +1396,14 @@
             }
         }
 
-        async function addChildRecord({ nombre, torre, departamento }) {
+        async function addChildRecord({ nombre, edad, torre, departamento }) {
             // Si estamos en web (http/https) y no en Firebase, siempre intentar guardar en /api/registros primero
             if (storageMode === "vercel-api" || (storageMode !== "firebase" && window.location.protocol.startsWith("http"))) {
                 try {
                     const resp = await fetch("/api/registros", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ nombre, torre, departamento })
+                        body: JSON.stringify({ nombre, edad, torre, departamento })
                     });
                     const contentType = (resp.headers.get("content-type") || "").toLowerCase();
                     if (contentType.includes("application/json")) {
@@ -1306,6 +1426,7 @@
 
             const payload = {
                 nombre,
+                edad,
                 torre,
                 departamento,
                 createdAt: new Date().toISOString()
@@ -1325,7 +1446,7 @@
             }
         }
 
-        async function updateChildRecord({ id, nombre, torre, departamento }) {
+        async function updateChildRecord({ id, nombre, edad, torre, departamento }) {
             if (storageMode === "vercel-api") {
                 const resp = await fetch("/api/registros", {
                     method: "PUT",
@@ -1333,7 +1454,7 @@
                         "Content-Type": "application/json",
                         "x-admin-password": adminPasswordSession
                     },
-                    body: JSON.stringify({ id, nombre, torre, departamento })
+                    body: JSON.stringify({ id, nombre, edad, torre, departamento })
                 });
                 const data = await resp.json();
                 if (!resp.ok || !data.ok) throw new Error(data.error || "Error al actualizar");
@@ -1343,10 +1464,10 @@
 
             if (storageMode === "firebase" && db && firestoreMod) {
                 const docRef = firestoreMod.doc(db, COLLECTION_NAME, id);
-                await firestoreMod.updateDoc(docRef, { nombre, torre, departamento });
+                await firestoreMod.updateDoc(docRef, { nombre, edad, torre, departamento });
             } else {
                 allChildren = allChildren.map(item =>
-                    item.id === id ? { ...item, nombre, torre, departamento } : item
+                    item.id === id ? { ...item, nombre, edad, torre, departamento } : item
                 );
                 saveLocalData();
                 renderAdminDashboard();
@@ -1384,12 +1505,19 @@
             e.preventDefault();
 
             const nombre = childNameInput.value.trim().replace(/\s+/g, " ");
+            const edadRaw = childAgeInput.value.trim();
             const torre = childTowerInput.value.trim();
             const departamento = childAptInput.value.trim().replace(/\s+/g, " ");
 
             if (!nombre || nombre.length < 2) {
                 showToast("Por favor, ingresa el nombre completo del niño o niña.", "error");
                 childNameInput.focus();
+                return;
+            }
+            const edadNum = Number(edadRaw);
+            if (edadRaw === "" || !Number.isInteger(edadNum) || edadNum < 0 || edadNum > 18) {
+                showToast("Por favor, ingresa la edad del niño/a (de 0 a 18 años).", "error");
+                childAgeInput.focus();
                 return;
             }
             if (!torre) {
@@ -1403,14 +1531,17 @@
                 return;
             }
 
+            const edad = String(edadNum);
+
             submitBtn.disabled = true;
             submitBtnText.textContent = "Guardando en la lista...";
             submitSpinner.classList.remove("hidden");
 
             try {
-                await addChildRecord({ nombre, torre, departamento });
+                await addChildRecord({ nombre, edad, torre, departamento });
 
                 summaryName.textContent = nombre;
+                summaryAge.textContent = formatAge(edad);
                 summaryLocation.textContent = `${torre} • Depto. ${departamento}`;
                 registrationForm.classList.add("hidden");
                 successScreen.classList.remove("hidden");
@@ -1679,6 +1810,11 @@
                     <td class="py-3.5 px-5 text-xs font-bold text-slate-400">${idx + 1}</td>
                     <td class="py-3.5 px-5 font-bold text-slate-900">${escapeHTML(child.nombre)}</td>
                     <td class="py-3.5 px-5">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/80">
+                            ${escapeHTML(formatAge(child.edad))}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-5">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
                             ${escapeHTML(child.torre)}
                         </span>
@@ -1713,7 +1849,10 @@
                             <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
                             <span class="font-bold text-slate-900 text-sm">${escapeHTML(child.nombre)}</span>
                         </div>
-                        <div class="flex items-center gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <span class="px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-900 border border-amber-200/80">
+                                🎂 ${escapeHTML(formatAge(child.edad))}
+                            </span>
                             <span class="px-2 py-0.5 rounded-md font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
                                 ${escapeHTML(child.torre)}
                             </span>
@@ -1755,6 +1894,7 @@
                     if (!item) return;
                     editIdInput.value = item.id;
                     editNameInput.value = item.nombre || "";
+                    editAgeInput.value = item.edad !== undefined && item.edad !== null ? item.edad : "";
                     editTowerInput.value = TOWERS.includes(item.torre) ? item.torre : "Torre 1";
                     editAptInput.value = item.departamento || "";
                     editModal.classList.remove("hidden");
@@ -1785,12 +1925,19 @@
             e.preventDefault();
             const id = editIdInput.value;
             const nombre = editNameInput.value.trim();
+            const edadRaw = editAgeInput.value.trim();
             const torre = editTowerInput.value;
             const departamento = editAptInput.value.trim();
             if (!id || !nombre || !departamento) return;
 
+            const edadNum = Number(edadRaw);
+            if (edadRaw === "" || !Number.isInteger(edadNum) || edadNum < 0 || edadNum > 18) {
+                showToast("Ingresa una edad válida (0 a 18 años).", "error");
+                return;
+            }
+
             try {
-                await updateChildRecord({ id, nombre, torre, departamento });
+                await updateChildRecord({ id, nombre, edad: String(edadNum), torre, departamento });
                 editModal.classList.add("hidden");
                 showToast("Registro actualizado correctamente");
             } catch (err) {
@@ -1820,8 +1967,19 @@
         // =========================================================================
         // 7. COPIAR LINK PARA VECINOS Y EXPORTAR EXCEL (.XLSX)
         // =========================================================================
+        function getNeighborShareUrl() {
+            if (
+                window.location.protocol.startsWith("http") &&
+                !window.location.hostname.includes("localhost") &&
+                !window.location.hostname.includes("127.0.0.1")
+            ) {
+                return `${window.location.origin}${window.location.pathname}`;
+            }
+            return OFFICIAL_NEIGHBOR_URL;
+        }
+
         copyNeighborLinkBtn.addEventListener("click", async () => {
-            const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+            const cleanUrl = getNeighborShareUrl();
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     await navigator.clipboard.writeText(cleanUrl);
@@ -1857,6 +2015,7 @@
                 const rowsData = list.map((item, idx) => ({
                     "N°": idx + 1,
                     "Nombre del Niño/a": item.nombre || "",
+                    "Edad": formatAge(item.edad),
                     "Torre": item.torre || "",
                     "Departamento": item.departamento || "",
                     "Fecha y Hora de Registro": formatDate(item.createdAt),
@@ -1867,6 +2026,7 @@
                 wsList["!cols"] = [
                     { wch: 6 },
                     { wch: 36 },
+                    { wch: 16 },
                     { wch: 14 },
                     { wch: 16 },
                     { wch: 24 },
@@ -1896,10 +2056,11 @@
 
             // Respaldo CSV compatible con Excel si no cargó CDN
             const BOM = "\uFEFF";
-            const headers = ["N°", "Nombre del Niño/a", "Torre", "Departamento", "Fecha y Hora"];
+            const headers = ["N°", "Nombre del Niño/a", "Edad", "Torre", "Departamento", "Fecha y Hora"];
             const rows = list.map((item, idx) => [
                 idx + 1,
                 `"${(item.nombre || "").replace(/"/g, '""')}"`,
+                `"${formatAge(item.edad).replace(/"/g, '""')}"`,
                 `"${(item.torre || "").replace(/"/g, '""')}"`,
                 `"${(item.departamento || "").replace(/"/g, '""')}"`,
                 `"${formatDate(item.createdAt)}"`
@@ -2213,11 +2374,12 @@
                 doc.text(pdfSafeText(`Emitido: ${nowFormatted}`), bx + bw, metaY, { align: "right" });
 
                 // =============================================================
-                // 4. TABLA NAVIDEÑA ESTILIZADA CON RECUADRO DE ENTREGA
+                // 4. TABLA NAVIDEÑA ESTILIZADA CON EDAD Y RECUADRO DE ENTREGA
                 // =============================================================
                 const tableBody = list.map((child, index) => [
                     String(index + 1),
                     pdfSafeText(child.nombre) || "-",
+                    pdfSafeText(formatAge(child.edad)) || "-",
                     pdfSafeText(child.torre) || "-",
                     `Depto. ${pdfSafeText(child.departamento) || "-"}`,
                     pdfSafeText(formatDate(child.createdAt)),
@@ -2227,13 +2389,13 @@
                 doc.autoTable({
                     startY: 74,
                     margin: { top: 16, right: 13.5, bottom: 22, left: 13.5 },
-                    head: [["N°", "Nombre Completo del Niño / Niña", "Torre", "Departamento", "Fecha Registro", "Entrega"]],
+                    head: [["N°", "Nombre Completo del Niño / Niña", "Edad", "Torre", "Depto.", "Fecha Registro", "Entrega"]],
                     body: tableBody,
                     theme: "grid",
                     styles: {
                         font: "helvetica",
-                        fontSize: 9,
-                        cellPadding: { top: 3.2, right: 3, bottom: 3.2, left: 3 },
+                        fontSize: 8.8,
+                        cellPadding: { top: 3.1, right: 2.5, bottom: 3.1, left: 2.5 },
                         textColor: [30, 41, 59],
                         lineColor: [236, 223, 193],
                         lineWidth: 0.25,
@@ -2243,7 +2405,7 @@
                         fillColor: [15, 56, 46],
                         textColor: [254, 243, 199],
                         fontStyle: "bold",
-                        fontSize: 8.5,
+                        fontSize: 8.3,
                         halign: "center",
                         lineColor: [212, 175, 55],
                         lineWidth: 0.35
@@ -2252,16 +2414,17 @@
                         fillColor: [255, 252, 242]
                     },
                     columnStyles: {
-                        0: { cellWidth: 11, halign: "center", fontStyle: "bold", textColor: [153, 27, 27] },
+                        0: { cellWidth: 10, halign: "center", fontStyle: "bold", textColor: [153, 27, 27] },
                         1: { cellWidth: "auto", halign: "left", fontStyle: "bold", textColor: [15, 23, 42] },
-                        2: { cellWidth: 23, halign: "center", fontStyle: "bold", textColor: [22, 101, 52] },
-                        3: { cellWidth: 26, halign: "center", fontStyle: "bold" },
-                        4: { cellWidth: 34, halign: "center", fontSize: 8, textColor: [100, 116, 139] },
-                        5: { cellWidth: 19, halign: "center" }
+                        2: { cellWidth: 22, halign: "center", fontStyle: "bold", textColor: [146, 64, 14] },
+                        3: { cellWidth: 20, halign: "center", fontStyle: "bold", textColor: [22, 101, 52] },
+                        4: { cellWidth: 22, halign: "center", fontStyle: "bold" },
+                        5: { cellWidth: 31, halign: "center", fontSize: 7.8, textColor: [100, 116, 139] },
+                        6: { cellWidth: 17, halign: "center" }
                     },
                     didDrawCell: (data) => {
                         // Dibuja casilla dorada elegante para marcar la entrega del regalo
-                        if (data.section === "body" && data.column.index === 5) {
+                        if (data.section === "body" && data.column.index === 6) {
                             const size = 4.2;
                             const sqX = data.cell.x + (data.cell.width - size) / 2;
                             const sqY = data.cell.y + (data.cell.height - size) / 2;
@@ -2317,7 +2480,312 @@
         });
 
         // =========================================================================
-        // 9. ARRANQUE INICIAL
+        // 9. GENERADOR DE CÓDIGO QR PARA VECINOS (WHATSAPP PNG + AFICHE PDF A4)
+        // =========================================================================
+        function drawQrMatrixOnCanvas(targetCanvas, urlText, sizePx = 600) {
+            if (!window.qrcode) {
+                throw new Error("La librería de código QR aún está cargando. Intenta en un segundo.");
+            }
+            const qr = window.qrcode(0, "M");
+            qr.addData(urlText);
+            qr.make();
+
+            const moduleCount = qr.getModuleCount();
+            const quietZone = 3;
+            const totalModules = moduleCount + quietZone * 2;
+
+            targetCanvas.width = sizePx;
+            targetCanvas.height = sizePx;
+            const ctx = targetCanvas.getContext("2d");
+
+            // Fondo blanco puro para máximo contraste de lectura
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, sizePx, sizePx);
+
+            const cell = sizePx / totalModules;
+            ctx.fillStyle = "#091e1a";
+
+            for (let r = 0; r < moduleCount; r++) {
+                for (let c = 0; c < moduleCount; c++) {
+                    if (qr.isDark(r, c)) {
+                        const x0 = Math.floor((c + quietZone) * cell);
+                        const y0 = Math.floor((r + quietZone) * cell);
+                        const x1 = Math.ceil((c + quietZone + 1) * cell);
+                        const y1 = Math.ceil((r + quietZone + 1) * cell);
+                        ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+                    }
+                }
+            }
+            return targetCanvas;
+        }
+
+        function openQrModal() {
+            try {
+                const targetUrl = getNeighborShareUrl();
+                drawQrMatrixOnCanvas(qrPreviewCanvas, targetUrl, 560);
+                qrTargetUrlLabel.textContent = targetUrl;
+                qrModal.classList.remove("hidden");
+            } catch (err) {
+                showToast(err.message || "No se pudo generar el QR", "error");
+            }
+        }
+
+        openQrBtn.addEventListener("click", openQrModal);
+        closeQrModalBtn.addEventListener("click", () => qrModal.classList.add("hidden"));
+        qrModal.addEventListener("click", (e) => {
+            if (e.target === qrModal) qrModal.classList.add("hidden");
+        });
+
+        // Descargar Tarjeta Navideña PNG ideal para compartir por WhatsApp
+        downloadQrPngBtn.addEventListener("click", () => {
+            try {
+                const targetUrl = getNeighborShareUrl();
+                const qrTemp = document.createElement("canvas");
+                drawQrMatrixOnCanvas(qrTemp, targetUrl, 640);
+
+                const card = document.createElement("canvas");
+                const W = 1080;
+                const H = 1350;
+                card.width = W;
+                card.height = H;
+                const ctx = card.getContext("2d");
+
+                // Fondo degradado nocturno navideño
+                const grad = ctx.createLinearGradient(0, 0, 0, H);
+                grad.addColorStop(0, "#12384f");
+                grad.addColorStop(0.5, "#0d2b24");
+                grad.addColorStop(1, "#071915");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Copos/estrellas suaves decorativas
+                ctx.fillStyle = "rgba(253, 230, 138, 0.28)";
+                const decoStars = [
+                    [110, 140, 5], [960, 150, 6], [160, 340, 4], [920, 380, 5],
+                    [95, 760, 5], [985, 790, 6], [135, 1120, 5], [940, 1140, 4],
+                    [260, 210, 3], [820, 220, 4], [540, 115, 5]
+                ];
+                for (const [sx, sy, sr] of decoStars) {
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Marco doble dorado elegante
+                ctx.strokeStyle = "#d4af37";
+                ctx.lineWidth = 8;
+                ctx.strokeRect(36, 36, W - 72, H - 72);
+                ctx.strokeStyle = "rgba(253, 230, 138, 0.45)";
+                ctx.lineWidth = 3;
+                ctx.strokeRect(52, 52, W - 104, H - 104);
+
+                // Cinta roja superior
+                ctx.fillStyle = "#b91c1c";
+                ctx.beginPath();
+                ctx.roundRect(140, 96, W - 280, 68, 34);
+                ctx.fill();
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                ctx.fillStyle = "#fef08a";
+                ctx.font = "bold 27px system-ui, -apple-system, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("🎄 CONDOMINIO LOMAS DE LA LUZ • 2026 🎄", W / 2, 139);
+
+                // Título principal
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 62px Georgia, serif";
+                ctx.fillText("¡Registro Navideño", W / 2, 245);
+                ctx.fillText("de Niños!", W / 2, 315);
+
+                ctx.fillStyle = "#fde68a";
+                ctx.font = "600 30px system-ui, -apple-system, sans-serif";
+                ctx.fillText("Escanea el código QR con la cámara de tu celular", W / 2, 378);
+
+                // Tarjeta blanca central para el QR
+                const boxSize = 700;
+                const boxX = (W - boxSize) / 2;
+                const boxY = 425;
+
+                ctx.fillStyle = "#dc2626";
+                ctx.beginPath();
+                ctx.roundRect(boxX - 14, boxY - 14, boxSize + 28, boxSize + 28, 42);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.roundRect(boxX, boxY, boxSize, boxSize, 32);
+                ctx.fill();
+
+                ctx.drawImage(qrTemp, boxX + 30, boxY + 30, 640, 640);
+
+                // Enlace escrito abajo
+                ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+                ctx.font = "600 26px system-ui, -apple-system, sans-serif";
+                ctx.fillText("O ingresa directamente desde tu navegador en:", W / 2, 1195);
+
+                ctx.fillStyle = "#fde047";
+                ctx.font = "bold 29px system-ui, -apple-system, sans-serif";
+                ctx.fillText(targetUrl.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, 1242);
+
+                const link = document.createElement("a");
+                link.download = "QR_WhatsApp_Navidad_Lomas_de_la_Luz.png";
+                link.href = card.toDataURL("image/png");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast("Tarjeta QR (.PNG) descargada para WhatsApp");
+            } catch (err) {
+                console.error(err);
+                showToast("No se pudo descargar la imagen QR.", "error");
+            }
+        });
+
+        // Descargar Afiche Navideño A4 en PDF listo para imprimir y pegar en Ascensores / Torres
+        downloadQrPdfBtn.addEventListener("click", () => {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast("La librería PDF aún está cargando. Intenta en un segundo.", "error");
+                return;
+            }
+            try {
+                const targetUrl = getNeighborShareUrl();
+                const qrTemp = document.createElement("canvas");
+                drawQrMatrixOnCanvas(qrTemp, targetUrl, 800);
+                const qrDataUrl = qrTemp.toDataURL("image/png");
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+                const pageW = doc.internal.pageSize.getWidth();
+
+                // Marco de lujo e institucional
+                drawPdfPageDecoration(doc, 1, 1);
+
+                // 1. Encabezado Navideño Grande
+                const bx = 15;
+                const by = 15;
+                const bw = pageW - 30;
+                const bh = 42;
+
+                doc.setFillColor(12, 45, 38);
+                doc.roundedRect(bx, by, bw, bh, 4, 4, "F");
+
+                doc.setFillColor(175, 24, 24);
+                doc.roundedRect(bx, by, bw, 8.5, 4, 4, "F");
+                doc.rect(bx, by + 4.5, bw, 4, "F");
+
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.55);
+                doc.line(bx, by + 8.5, bx + bw, by + 8.5);
+                doc.roundedRect(bx, by, bw, bh, 4, 4, "S");
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.8);
+                doc.setTextColor(254, 240, 138);
+                doc.text("CONDOMINIO LOMAS DE LA LUZ   |   CELEBRACIÓN NAVIDAD 2026", pageW / 2, by + 5.8, { align: "center" });
+
+                drawPdfChristmasTree(doc, bx + 17, by + 13, 1.15);
+                drawPdfHangingOrnaments(doc, bx + bw - 24, by + 8.6);
+
+                doc.setFont("times", "bold");
+                doc.setFontSize(24);
+                doc.setTextColor(255, 255, 255);
+                doc.text("¡Registro Navideño de Niños!", pageW / 2, by + 23.5, { align: "center" });
+
+                doc.setFont("times", "italic");
+                doc.setFontSize(12);
+                doc.setTextColor(253, 230, 138);
+                doc.text("Inscribe a tus pequeños para las sorpresas navideñas del condominio", pageW / 2, by + 32, { align: "center" });
+
+                // 2. Cinta de llamado a escanear
+                doc.setFillColor(153, 27, 27);
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.45);
+                doc.roundedRect(28, 63.5, pageW - 56, 10.5, 5, 5, "FD");
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(10.5);
+                doc.setTextColor(255, 255, 255);
+                doc.text("ESCANEA ESTE CÓDIGO QR CON LA CÁMARA DE TU CELULAR", pageW / 2, 70.1, { align: "center" });
+
+                // 3. Marco central dorado con el Código QR gigante de alta nitidez
+                const frameSize = 112;
+                const frameX = (pageW - frameSize) / 2;
+                const frameY = 79;
+
+                doc.setFillColor(255, 252, 242);
+                doc.setDrawColor(15, 56, 46);
+                doc.setLineWidth(1.1);
+                doc.roundedRect(frameX, frameY, frameSize, frameSize, 5, 5, "FD");
+
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.5);
+                doc.roundedRect(frameX + 2.5, frameY + 2.5, frameSize - 5, frameSize - 5, 3.8, 3.8, "S");
+
+                const qrSizeMm = 96;
+                doc.addImage(qrDataUrl, "PNG", (pageW - qrSizeMm) / 2, frameY + 8, qrSizeMm, qrSizeMm);
+
+                // 4. Instrucciones rápidas en 3 pasos para vecinos
+                const stepBoxY = 198;
+                doc.setFillColor(255, 251, 235);
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.45);
+                doc.roundedRect(18, stepBoxY, pageW - 36, 45, 3.5, 3.5, "FD");
+
+                doc.setFont("times", "bold");
+                doc.setFontSize(13);
+                doc.setTextColor(15, 56, 46);
+                doc.text("¿Cómo inscribir a tu niño o niña?", pageW / 2, stepBoxY + 9, { align: "center" });
+
+                const steps = [
+                    ["1", "Abre la cámara de tu celular y apunta al código QR de arriba."],
+                    ["2", "Completa el nombre completo, la edad, tu Torre (1 a 7) y número de departamento."],
+                    ["3", "Pulsa \"¡Anotar al Niño/a!\" y quedará registrado automáticamente en la lista oficial."]
+                ];
+
+                steps.forEach(([num, txt], i) => {
+                    const rowY = stepBoxY + 18 + i * 9.5;
+                    doc.setFillColor(153, 27, 27);
+                    doc.circle(27, rowY - 1.2, 3.1, "F");
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(9);
+                    doc.setTextColor(255, 255, 255);
+                    doc.text(num, 27, rowY - 0.1, { align: "center" });
+
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(9.6);
+                    doc.setTextColor(30, 41, 59);
+                    doc.text(txt, 33.5, rowY);
+                });
+
+                // 5. Enlace directo escrito al pie del afiche
+                const urlBoxY = 249;
+                doc.setFillColor(12, 45, 38);
+                doc.setDrawColor(212, 175, 55);
+                doc.setLineWidth(0.45);
+                doc.roundedRect(18, urlBoxY, pageW - 36, 17.5, 3, 3, "FD");
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.5);
+                doc.setTextColor(254, 243, 199);
+                doc.text("También puedes ingresar escribiendo este enlace en tu navegador:", pageW / 2, urlBoxY + 6.2, { align: "center" });
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(11);
+                doc.setTextColor(253, 224, 71);
+                doc.text(pdfSafeText(targetUrl), pageW / 2, urlBoxY + 13.2, { align: "center" });
+
+                doc.save("Afiche_QR_Ascensores_Lomas_de_la_Luz_2026.pdf");
+                showToast("🎄 Afiche PDF con Código QR descargado");
+            } catch (err) {
+                console.error("Error al crear afiche QR:", err);
+                showToast("No se pudo generar el afiche PDF.", "error");
+            }
+        });
+
+        // =========================================================================
+        // 10. ARRANQUE INICIAL
         // =========================================================================
         async function initApp() {
             initSnowCanvas();

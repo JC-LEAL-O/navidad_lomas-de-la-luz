@@ -13,14 +13,15 @@ Aplicación web festiva para el **registro navideño de niños y niñas** del Co
 2. **Mi Perfil Administrador (`navidad2026`)**:
    - Acceso desde el botón **"Mi Perfil (Admin)"** al pie de la página o entrando directamente a `https://navidad-lomas-de-la-luz.vercel.app/#admin`.
    - Clave por defecto: **`navidad2026`** (también configurable mediante la variable de entorno `ADMIN_PASSWORD` en Vercel).
+   - **Checklist de Cuota Navideña**: Ticket interactivo (`✓ Pagada` / `☐ Pendiente`) en cada niño del listado con guardado instantáneo en Neon PostgreSQL y filtros rápidos (*Todos*, *Pagaron*, *No han pagado*).
    - Contadores interactivos en tiempo real por Torre (1 a 7), buscador instantáneo, edición y eliminación de registros.
 3. **Generador de Código QR Integrado para Vecinos**:
    - Botón **"Código QR"** dentro del perfil administrador que apunta directamente a `https://navidad-lomas-de-la-luz.vercel.app/` (permanente, gratuito y sin límite de escaneos).
    - **Tarjeta QR para WhatsApp (`.PNG`)**: Imagen festiva en alta resolución lista para enviar a los grupos de WhatsApp de vecinos.
    - **Afiche Navideño en PDF (A4)**: Cartel listo para imprimir y pegar en ascensores, conserjería y entradas de las Torres 1 a 7.
-4. **Descarga en Excel y PDF Navideño Elegante**:
-   - **Descargar Excel (`.xlsx`)**: Genera un libro Excel con 2 hojas (*Niños Inscritos* con columna de Edad y *Resumen por Torre*).
-   - **🎄 PDF Navideño**: Genera un documento PDF vectorial elegante con paleta verde pino, rojo terciopelo y dorado metálico, árbol de Navidad, esferas colgantes, tarjetas de resumen por torre, edad de cada niño/a y casilla de control de entrega de regalos.
+4. **Descarga en Excel y PDF Navideño Elegante con Filtro de Pago**:
+   - **Descargar Excel (`.xlsx`)**: Genera un libro Excel con 2 hojas (*Niños Inscritos* con Edad y Estado de Cuota, y *Resumen por Torre* con desglose de pagados y pendientes).
+   - **🎄 PDF Navideño**: Permite elegir en un clic si deseas descargar **Solo Cuota Pagada**, **Solo Pendientes de Pago** o el **Listado Completo (Todos)**, dibujando en cada fila la insignia de estado de cuota y la casilla de control de entrega de regalos.
 
 ---
 

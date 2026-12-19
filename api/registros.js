@@ -78,9 +78,14 @@ function getActiveProvider() {
 let sqlClient = null;
 let schemaReady = false;
 
-function getSql() {
+function getSql(forceNew = false) {
   const rawUrl = getPostgresUrl();
   if (!rawUrl) return null;
+  if (forceNew && sqlClient) {
+    try { sqlClient.end({ timeout: 1 }).catch(() => {}); } catch (_) {}
+    sqlClient = null;
+    schemaReady = false;
+  }
   if (!sqlClient) {
     const cleanUrl = sanitizePostgresUrl(rawUrl);
     const isLocal = /localhost|127\.0\.0\.1/.test(cleanUrl);
@@ -88,11 +93,21 @@ function getSql() {
       ssl: isLocal ? false : 'require',
       max: 3,
       idle_timeout: 20,
-      connect_timeout: 15,
+      connect_timeout: 25,
       prepare: false
     });
   }
   return sqlClient;
+}
+
+async function withPostgresRetry(operation) {
+  try {
+    return await operation(getSql(false));
+  } catch (firstErr) {
+    // Si Neon estaba despertando de reposo (scale-to-zero), reconectar y reintentar
+    await new Promise((r) => setTimeout(r, 600));
+    return await operation(getSql(true));
+  }
 }
 
 async function ensurePostgresSchema(sql) {
@@ -104,13 +119,18 @@ async function ensurePostgresSchema(sql) {
       edad TEXT NOT NULL DEFAULT '',
       torre TEXT NOT NULL,
       departamento TEXT NOT NULL,
+      cuota_pagada BOOLEAN NOT NULL DEFAULT FALSE,
       created_at TEXT NOT NULL
     )
   `;
-  // Migración automática sin pérdida de datos si la tabla ya existía antes
+  // Migraciones automáticas sin pérdida de datos si la tabla ya existía antes
   await sql`
     ALTER TABLE registros_navidad_lomas
     ADD COLUMN IF NOT EXISTS edad TEXT NOT NULL DEFAULT ''
+  `;
+  await sql`
+    ALTER TABLE registros_navidad_lomas
+    ADD COLUMN IF NOT EXISTS cuota_pagada BOOLEAN NOT NULL DEFAULT FALSE
   `;
   await sql`
     CREATE INDEX IF NOT EXISTS idx_navidad_lomas_created
@@ -144,19 +164,21 @@ async function redisCommand(commandArray) {
 // ============================================================================
 async function listRecords(provider) {
   if (provider === 'postgres') {
-    const sql = getSql();
-    await ensurePostgresSchema(sql);
-    const rows = await sql`
-      SELECT id, nombre, edad, torre, departamento, created_at
-      FROM registros_navidad_lomas
-      ORDER BY created_at DESC
-    `;
+    const rows = await withPostgresRetry(async (sql) => {
+      await ensurePostgresSchema(sql);
+      return await sql`
+        SELECT id, nombre, edad, torre, departamento, cuota_pagada, created_at
+        FROM registros_navidad_lomas
+        ORDER BY created_at DESC
+      `;
+    });
     return rows.map((r) => ({
       id: r.id,
       nombre: r.nombre,
       edad: r.edad ?? '',
       torre: r.torre,
       departamento: r.departamento,
+      cuotaPagada: Boolean(r.cuota_pagada),
       createdAt: r.created_at
     }));
   }
@@ -168,7 +190,9 @@ async function listRecords(provider) {
       for (let i = 0; i < raw.length; i += 2) {
         try {
           const parsed = JSON.parse(raw[i + 1]);
-          if (parsed && parsed.id) items.push(parsed);
+          if (parsed && parsed.id) {
+            items.push({ ...parsed, cuotaPagada: Boolean(parsed.cuotaPagada) });
+          }
         } catch (_) {
           // Ignorar entradas corruptas
         }
@@ -177,7 +201,9 @@ async function listRecords(provider) {
       for (const val of Object.values(raw)) {
         try {
           const parsed = typeof val === 'string' ? JSON.parse(val) : val;
-          if (parsed && parsed.id) items.push(parsed);
+          if (parsed && parsed.id) {
+            items.push({ ...parsed, cuotaPagada: Boolean(parsed.cuotaPagada) });
+          }
         } catch (_) {}
       }
     }
@@ -190,12 +216,13 @@ async function listRecords(provider) {
 
 async function createRecord(provider, record) {
   if (provider === 'postgres') {
-    const sql = getSql();
-    await ensurePostgresSchema(sql);
-    await sql`
-      INSERT INTO registros_navidad_lomas (id, nombre, edad, torre, departamento, created_at)
-      VALUES (${record.id}, ${record.nombre}, ${record.edad}, ${record.torre}, ${record.departamento}, ${record.createdAt})
-    `;
+    await withPostgresRetry(async (sql) => {
+      await ensurePostgresSchema(sql);
+      await sql`
+        INSERT INTO registros_navidad_lomas (id, nombre, edad, torre, departamento, cuota_pagada, created_at)
+        VALUES (${record.id}, ${record.nombre}, ${record.edad}, ${record.torre}, ${record.departamento}, ${Boolean(record.cuotaPagada)}, ${record.createdAt})
+      `;
+    });
     return record;
   }
 
@@ -207,23 +234,52 @@ async function createRecord(provider, record) {
   throw new Error('NO_CLOUD_DB');
 }
 
-async function updateRecord(provider, record) {
+async function togglePaymentRecord(provider, id, cuotaPagada) {
+  const paidBool = Boolean(cuotaPagada);
   if (provider === 'postgres') {
-    const sql = getSql();
-    await ensurePostgresSchema(sql);
-    await sql`
-      UPDATE registros_navidad_lomas
-      SET nombre = ${record.nombre},
-          edad = ${record.edad},
-          torre = ${record.torre},
-          departamento = ${record.departamento}
-      WHERE id = ${record.id}
-    `;
-    return record;
+    await withPostgresRetry(async (sql) => {
+      await ensurePostgresSchema(sql);
+      await sql`
+        UPDATE registros_navidad_lomas
+        SET cuota_pagada = ${paidBool}
+        WHERE id = ${id}
+      `;
+    });
+    return { id, cuotaPagada: paidBool };
   }
 
   if (provider === 'redis') {
-    const existingRaw = await redisCommand(['HGET', REDIS_HASH_KEY, record.id]);
+    const existingRaw = await redisCommand(['HGET', REDIS_HASH_KEY, id]);
+    if (!existingRaw) throw new Error('Registro no encontrado');
+    const parsed = JSON.parse(existingRaw);
+    const updated = { ...parsed, cuotaPagada: paidBool };
+    await redisCommand(['HSET', REDIS_HASH_KEY, id, JSON.stringify(updated)]);
+    return updated;
+  }
+
+  throw new Error('NO_CLOUD_DB');
+}
+
+async function updateRecord(provider, record) {
+  const paidBool = Boolean(record.cuotaPagada);
+  if (provider === 'postgres') {
+    await withPostgresRetry(async (sql) => {
+      await ensurePostgresSchema(sql);
+      await sql`
+        UPDATE registros_navidad_lomas
+        SET nombre = ${record.nombre},
+            edad = ${record.edad},
+            torre = ${record.torre},
+            departamento = ${record.departamento},
+            cuota_pagada = ${paidBool}
+        WHERE id = ${record.id}
+      `;
+    });
+    return { ...record, cuotaPagada: paidBool };
+  }
+
+  if (provider === 'redis') {
+    const existingRaw = await redisCommand(['HGET', REDIS_HASH_KEY, id]);
     let createdAt = new Date().toISOString();
     if (existingRaw) {
       try {
@@ -231,7 +287,7 @@ async function updateRecord(provider, record) {
         if (parsed.createdAt) createdAt = parsed.createdAt;
       } catch (_) {}
     }
-    const updated = { ...record, createdAt };
+    const updated = { ...record, cuotaPagada: paidBool, createdAt };
     await redisCommand(['HSET', REDIS_HASH_KEY, record.id, JSON.stringify(updated)]);
     return updated;
   }
@@ -241,9 +297,10 @@ async function updateRecord(provider, record) {
 
 async function removeRecord(provider, id) {
   if (provider === 'postgres') {
-    const sql = getSql();
-    await ensurePostgresSchema(sql);
-    await sql`DELETE FROM registros_navidad_lomas WHERE id = ${id}`;
+    await withPostgresRetry(async (sql) => {
+      await ensurePostgresSchema(sql);
+      await sql`DELETE FROM registros_navidad_lomas WHERE id = ${id}`;
+    });
     return true;
   }
 
@@ -301,8 +358,15 @@ function isAdminAuthorized(req, bodyPassword) {
 // 4. HANDLER SERVERLESS DE VERCEL
 // ============================================================================
 module.exports = async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-password');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
 
   const provider = getActiveProvider();
   const cloudConfigured = provider !== 'none';
@@ -410,6 +474,7 @@ module.exports = async function handler(req, res) {
         edad: String(edadNum),
         torre,
         departamento,
+        cuotaPagada: false,
         createdAt: new Date().toISOString()
       };
 
@@ -422,7 +487,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 3) Edición de registro (solo Admin)
+    // 3) Edición de registro o ticket de pago de cuota (solo Admin)
     if (req.method === 'PUT') {
       const body = await parseBody(req);
       if (!isAdminAuthorized(req, body.password)) {
@@ -432,11 +497,26 @@ module.exports = async function handler(req, res) {
         });
       }
 
+      if (!cloudConfigured) {
+        return res.status(503).json({ ok: false, code: 'NO_CLOUD_DB' });
+      }
+
       const id = cleanText(body.id, 80);
+
+      // Cambio rápido de check de cuota pagada
+      if (body.action === 'toggle_pago') {
+        if (!id) {
+          return res.status(400).json({ ok: false, error: 'Falta el ID del registro.' });
+        }
+        const toggled = await togglePaymentRecord(provider, id, Boolean(body.cuotaPagada));
+        return res.status(200).json({ ok: true, item: toggled });
+      }
+
       const nombre = cleanText(body.nombre, 120);
       const edadRaw = cleanText(body.edad, 20);
       const torre = cleanText(body.torre, 30);
       const departamento = cleanText(body.departamento, 30);
+      const cuotaPagada = Boolean(body.cuotaPagada);
 
       const edadNum = edadRaw === '' ? '' : Number(edadRaw);
       if (
@@ -452,16 +532,13 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      if (!cloudConfigured) {
-        return res.status(503).json({ ok: false, code: 'NO_CLOUD_DB' });
-      }
-
       const updated = await updateRecord(provider, {
         id,
         nombre,
         edad: edadRaw === '' ? '' : String(edadNum),
         torre,
-        departamento
+        departamento,
+        cuotaPagada
       });
       return res.status(200).json({ ok: true, item: updated });
     }

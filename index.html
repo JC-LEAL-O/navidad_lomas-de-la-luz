@@ -631,47 +631,93 @@
                     </div>
                 </div>
 
-                <!-- Sección Compacta: Control y Filtro de Cuota Navideña -->
-                <div class="rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/70 via-white to-amber-50/60 p-3.5 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-pine-900 text-gold-300 flex items-center justify-center text-base shadow-sm shrink-0">
-                            ☑️
+                <!-- Sección Compacta Dual: Checklist de Cuota + Entrega de Bolsa de Dulces -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <!-- Control Cuota -->
+                    <div class="rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/70 via-white to-emerald-50/30 p-3 sm:px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-pine-900 text-gold-300 flex items-center justify-center text-sm shadow-sm shrink-0">
+                                ☑️
+                            </div>
+                            <div>
+                                <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-pine-900 leading-tight">
+                                    Cuota Navideña
+                                </h3>
+                                <p class="text-[10.5px] text-slate-500 font-semibold leading-tight">
+                                    Filtra quién pagó o está pendiente
+                                </p>
+                            </div>
                         </div>
-                        <div>
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-pine-900">
-                                Checklist de Cuota Navideña
-                            </h3>
-                            <p class="text-[11px] text-slate-500 font-semibold">
-                                Marca el ticket en la tabla para registrar quién pagó y filtra el listado o el PDF
-                            </p>
+
+                        <div id="payment-filter-group" class="flex flex-wrap items-center gap-1.5">
+                            <button
+                                type="button"
+                                data-pay-filter="TODOS"
+                                class="pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1"
+                            >
+                                <span>Todos</span>
+                                <span id="pay-count-all" class="px-1.5 py-0.5 rounded-md text-[10.5px] bg-black/10">0</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-pay-filter="PAGADOS"
+                                class="pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1"
+                            >
+                                <span>✅ Pagaron</span>
+                                <span id="pay-count-paid" class="px-1.5 py-0.5 rounded-md text-[10.5px] bg-emerald-700/15">0</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-pay-filter="PENDIENTES"
+                                class="pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1"
+                            >
+                                <span>⏳ Pendientes</span>
+                                <span id="pay-count-unpaid" class="px-1.5 py-0.5 rounded-md text-[10.5px] bg-amber-700/15">0</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div id="payment-filter-group" class="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            data-pay-filter="TODOS"
-                            class="pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5"
-                        >
-                            <span>Todos</span>
-                            <span id="pay-count-all" class="px-1.5 py-0.5 rounded-md text-[11px] bg-black/10">0</span>
-                        </button>
-                        <button
-                            type="button"
-                            data-pay-filter="PAGADOS"
-                            class="pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5"
-                        >
-                            <span>✅ Pagaron</span>
-                            <span id="pay-count-paid" class="px-1.5 py-0.5 rounded-md text-[11px] bg-emerald-700/15">0</span>
-                        </button>
-                        <button
-                            type="button"
-                            data-pay-filter="PENDIENTES"
-                            class="pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1.5"
-                        >
-                            <span>⏳ No han pagado</span>
-                            <span id="pay-count-unpaid" class="px-1.5 py-0.5 rounded-md text-[11px] bg-amber-700/15">0</span>
-                        </button>
+                    <!-- Control Entrega Bolsa de Dulces -->
+                    <div class="rounded-2xl border border-sky-200/80 bg-gradient-to-r from-sky-50/70 via-white to-amber-50/40 p-3 sm:px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-sky-700 text-white flex items-center justify-center text-sm shadow-sm shrink-0">
+                                🍬
+                            </div>
+                            <div>
+                                <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-sky-950 leading-tight">
+                                    Bolsa de Dulces
+                                </h3>
+                                <p class="text-[10.5px] text-slate-500 font-semibold leading-tight">
+                                    Control de entrega en el evento
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="delivery-filter-group" class="flex flex-wrap items-center gap-1.5">
+                            <button
+                                type="button"
+                                data-del-filter="TODOS"
+                                class="del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1"
+                            >
+                                <span>Todas</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-del-filter="ENTREGADOS"
+                                class="del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1"
+                            >
+                                <span>🍬 Entregadas</span>
+                                <span id="del-count-done" class="px-1.5 py-0.5 rounded-md text-[10.5px] bg-sky-700/15">0</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-del-filter="FALTAN"
+                                class="del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer flex items-center gap-1"
+                            >
+                                <span>🎁 Por entregar</span>
+                                <span id="del-count-pending" class="px-1.5 py-0.5 rounded-md text-[10.5px] bg-slate-700/10">0</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -711,22 +757,23 @@
                         </p>
                     </div>
 
-                    <!-- Tabla (Escritorio) -->
+                    <!-- Tabla Compacta y Amigable (Escritorio) -->
                     <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-extrabold">
-                                    <th class="py-3.5 px-4 w-12">#</th>
-                                    <th class="py-3.5 px-4">Nombre del Niño/a</th>
-                                    <th class="py-3.5 px-4">Edad</th>
-                                    <th class="py-3.5 px-4">Torre</th>
-                                    <th class="py-3.5 px-4">Depto.</th>
-                                    <th class="py-3.5 px-4 text-center">Cuota (Check)</th>
-                                    <th class="py-3.5 px-4">Fecha / Hora</th>
-                                    <th class="py-3.5 px-4 text-right">Acciones</th>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[10.5px] uppercase tracking-wider text-slate-500 font-extrabold">
+                                    <th class="py-2.5 px-2.5 w-9 text-center">#</th>
+                                    <th class="py-2.5 px-2.5">Nombre del Niño/a</th>
+                                    <th class="py-2.5 px-2 w-20 text-center">Edad</th>
+                                    <th class="py-2.5 px-2 w-20 text-center">Torre</th>
+                                    <th class="py-2.5 px-2 w-16 text-center">Depto.</th>
+                                    <th class="py-2.5 px-2 w-28 text-center">Cuota</th>
+                                    <th class="py-2.5 px-2 w-32 text-center">🍬 Bolsa Dulces</th>
+                                    <th class="py-2.5 px-2 w-24 text-center">Registro</th>
+                                    <th class="py-2.5 px-2.5 w-20 text-right">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-table-body" class="divide-y divide-slate-100 text-sm">
+                            <tbody id="admin-table-body" class="divide-y divide-slate-100 text-[13px]">
                                 <!-- Filas generadas por JS -->
                             </tbody>
                         </table>
@@ -848,9 +895,13 @@
                     <label for="edit-apt" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Departamento</label>
                     <input type="text" id="edit-apt" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-pine-700">
                 </div>
-                <label for="edit-paid" class="flex items-center gap-2.5 p-3 rounded-xl border border-emerald-200 bg-emerald-50/60 cursor-pointer select-none">
+                <label for="edit-paid" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60 cursor-pointer select-none">
                     <input type="checkbox" id="edit-paid" class="w-4 h-4 accent-emerald-700 rounded cursor-pointer">
                     <span class="text-sm font-bold text-pine-900">Cuota navideña pagada</span>
+                </label>
+                <label for="edit-delivered" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-sky-200 bg-sky-50/60 cursor-pointer select-none">
+                    <input type="checkbox" id="edit-delivered" class="w-4 h-4 accent-sky-700 rounded cursor-pointer">
+                    <span class="text-sm font-bold text-sky-950">🍬 Bolsa de dulces entregada</span>
                 </label>
                 <div class="flex gap-2.5 pt-2">
                     <button type="button" id="cancel-edit-btn" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
@@ -1058,6 +1109,7 @@
         let allChildren = [];
         let activeTowerFilter = "TODAS";
         let activePaymentFilter = "TODOS"; // "TODOS" | "PAGADOS" | "PENDIENTES"
+        let activeDeliveryFilter = "TODOS"; // "TODOS" | "ENTREGADOS" | "FALTAN"
         let pendingDeleteId = null;
         let pollIntervalId = null;
 
@@ -1096,6 +1148,9 @@
         const payCountAll = document.getElementById("pay-count-all");
         const payCountPaid = document.getElementById("pay-count-paid");
         const payCountUnpaid = document.getElementById("pay-count-unpaid");
+        const deliveryFilterGroup = document.getElementById("delivery-filter-group");
+        const delCountDone = document.getElementById("del-count-done");
+        const delCountPending = document.getElementById("del-count-pending");
         const adminSearch = document.getElementById("admin-search");
         const showingCount = document.getElementById("showing-count");
         const activeFilterBadge = document.getElementById("active-filter-badge");
@@ -1120,6 +1175,7 @@
         const editTowerInput = document.getElementById("edit-tower");
         const editAptInput = document.getElementById("edit-apt");
         const editPaidInput = document.getElementById("edit-paid");
+        const editDeliveredInput = document.getElementById("edit-delivered");
         const cancelEditBtn = document.getElementById("cancel-edit-btn");
 
         const pdfFilterModal = document.getElementById("pdf-filter-modal");
@@ -1340,12 +1396,33 @@
             });
         }
 
+        function formatDateCompact(isoStr) {
+            if (!isoStr) return "-";
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return "-";
+            const day = String(d.getDate()).padStart(2, "0");
+            const month = String(d.getMonth() + 1).padStart(2, "0");
+            const hours = String(d.getHours()).padStart(2, "0");
+            const mins = String(d.getMinutes()).padStart(2, "0");
+            return `${day}/${month} ${hours}:${mins}`;
+        }
+
         function formatAge(edad) {
             const raw = String(edad ?? "").trim();
             if (raw === "") return "-";
             const num = Number(raw);
             if (Number.isNaN(num)) return raw;
             if (num === 0) return "Menor de 1 año";
+            if (num === 1) return "1 año";
+            return `${num} años`;
+        }
+
+        function formatAgeCompact(edad) {
+            const raw = String(edad ?? "").trim();
+            if (raw === "") return "-";
+            const num = Number(raw);
+            if (Number.isNaN(num)) return raw;
+            if (num === 0) return "< 1 año";
             if (num === 1) return "1 año";
             return `${num} años`;
         }
@@ -1597,6 +1674,7 @@
                 torre,
                 departamento,
                 cuotaPagada: false,
+                bolsaEntregada: false,
                 createdAt: new Date().toISOString()
             };
 
@@ -1663,8 +1741,57 @@
             }
         }
 
-        async function updateChildRecord({ id, nombre, edad, torre, departamento, cuotaPagada }) {
+        async function toggleChildDelivery(id) {
+            const target = allChildren.find(c => String(c.id) === String(id));
+            if (!target) return;
+
+            const prevDelivered = Boolean(target.bolsaEntregada);
+            const nextDelivered = !prevDelivered;
+
+            // Actualización visual instantánea (optimista)
+            target.bolsaEntregada = nextDelivered;
+            renderAdminDashboard();
+
+            try {
+                if (storageMode === "vercel-api") {
+                    const resp = await fetch(`${API_BASE}/api/registros`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "x-admin-password": adminPasswordSession
+                        },
+                        body: JSON.stringify({
+                            action: "toggle_entrega",
+                            id,
+                            bolsaEntregada: nextDelivered
+                        })
+                    });
+                    const data = await resp.json();
+                    if (!resp.ok || !data.ok) {
+                        throw new Error(data.error || "No se pudo guardar la entrega de dulces");
+                    }
+                } else if (storageMode === "firebase" && db && firestoreMod) {
+                    const docRef = firestoreMod.doc(db, COLLECTION_NAME, id);
+                    await firestoreMod.updateDoc(docRef, { bolsaEntregada: nextDelivered });
+                } else {
+                    saveLocalData();
+                }
+
+                showToast(
+                    nextDelivered
+                        ? `🍬 Bolsa de dulces entregada a: ${target.nombre}`
+                        : `🎁 Entrega de bolsa desmarcada: ${target.nombre}`
+                );
+            } catch (err) {
+                target.bolsaEntregada = prevDelivered;
+                renderAdminDashboard();
+                showToast(err.message || "Error al actualizar entrega de bolsa", "error");
+            }
+        }
+
+        async function updateChildRecord({ id, nombre, edad, torre, departamento, cuotaPagada, bolsaEntregada }) {
             const paidBool = Boolean(cuotaPagada);
+            const deliveredBool = Boolean(bolsaEntregada);
             if (storageMode === "vercel-api") {
                 const resp = await fetch(`${API_BASE}/api/registros`, {
                     method: "PUT",
@@ -1672,7 +1799,15 @@
                         "Content-Type": "application/json",
                         "x-admin-password": adminPasswordSession
                     },
-                    body: JSON.stringify({ id, nombre, edad, torre, departamento, cuotaPagada: paidBool })
+                    body: JSON.stringify({
+                        id,
+                        nombre,
+                        edad,
+                        torre,
+                        departamento,
+                        cuotaPagada: paidBool,
+                        bolsaEntregada: deliveredBool
+                    })
                 });
                 const data = await resp.json();
                 if (!resp.ok || !data.ok) throw new Error(data.error || "Error al actualizar");
@@ -1682,10 +1817,19 @@
 
             if (storageMode === "firebase" && db && firestoreMod) {
                 const docRef = firestoreMod.doc(db, COLLECTION_NAME, id);
-                await firestoreMod.updateDoc(docRef, { nombre, edad, torre, departamento, cuotaPagada: paidBool });
+                await firestoreMod.updateDoc(docRef, {
+                    nombre,
+                    edad,
+                    torre,
+                    departamento,
+                    cuotaPagada: paidBool,
+                    bolsaEntregada: deliveredBool
+                });
             } else {
                 allChildren = allChildren.map(item =>
-                    item.id === id ? { ...item, nombre, edad, torre, departamento, cuotaPagada: paidBool } : item
+                    item.id === id
+                        ? { ...item, nombre, edad, torre, departamento, cuotaPagada: paidBool, bolsaEntregada: deliveredBool }
+                        : item
                 );
                 saveLocalData();
                 renderAdminDashboard();
@@ -1954,14 +2098,27 @@
             });
         }
 
-        function getFilteredChildren(paymentOverride = null) {
+        function getFilteredChildren(paymentOverride = null, deliveryOverride = null) {
             const payMode = paymentOverride || activePaymentFilter;
+            const delMode = deliveryOverride || activeDeliveryFilter;
             const baseList = getTowerAndSearchMatches();
 
             const filtered = baseList.filter(item => {
-                if (payMode === "PAGADOS") return Boolean(item.cuotaPagada) === true;
-                if (payMode === "PENDIENTES") return !item.cuotaPagada;
-                return true;
+                const matchPay =
+                    payMode === "PAGADOS"
+                        ? Boolean(item.cuotaPagada) === true
+                        : payMode === "PENDIENTES"
+                            ? !item.cuotaPagada
+                            : true;
+
+                const matchDel =
+                    delMode === "ENTREGADOS"
+                        ? Boolean(item.bolsaEntregada) === true
+                        : delMode === "FALTAN"
+                            ? !item.bolsaEntregada
+                            : true;
+
+                return matchPay && matchDel;
             });
 
             // Ordenar por Torre (1..7) y luego Departamento (orden numérico natural)
@@ -1981,10 +2138,10 @@
                     <button
                         type="button"
                         data-id="${escapeHTML(child.id)}"
-                        title="Cuota pagada (haz clic para desmarcar)"
-                        class="toggle-paid-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 hover:bg-emerald-200/80 text-emerald-900 border border-emerald-400 shadow-sm transition-all cursor-pointer select-none"
+                        title="Cuota pagada (clic para desmarcar)"
+                        class="toggle-paid-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-extrabold bg-emerald-100 hover:bg-emerald-200/80 text-emerald-900 border border-emerald-400 shadow-xs transition-all cursor-pointer select-none whitespace-nowrap"
                     >
-                        <span class="w-4 h-4 rounded bg-emerald-600 text-white flex items-center justify-center text-[11px] leading-none shadow-inner">✓</span>
+                        <span class="w-3.5 h-3.5 rounded bg-emerald-600 text-white flex items-center justify-center text-[10px] leading-none">✓</span>
                         <span>Pagada</span>
                     </button>
                 `;
@@ -1993,39 +2150,91 @@
                 <button
                     type="button"
                     data-id="${escapeHTML(child.id)}"
-                    title="Haz clic para marcar cuota pagada"
-                    class="toggle-paid-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-800 border border-dashed border-slate-300 hover:border-emerald-400 transition-all cursor-pointer select-none"
+                    title="Clic para marcar cuota pagada"
+                    class="toggle-paid-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-bold bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-800 border border-dashed border-slate-300 hover:border-emerald-400 transition-all cursor-pointer select-none whitespace-nowrap"
                 >
-                    <span class="w-4 h-4 rounded border-2 border-slate-300 bg-white flex items-center justify-center"></span>
+                    <span class="w-3.5 h-3.5 rounded border-[1.8px] border-slate-300 bg-white flex items-center justify-center"></span>
                     <span>Pendiente</span>
                 </button>
             `;
         }
 
-        function updatePaymentFilterButtons() {
+        function renderDeliveryChecklistButton(child) {
+            const isDelivered = Boolean(child.bolsaEntregada);
+            if (isDelivered) {
+                return `
+                    <button
+                        type="button"
+                        data-id="${escapeHTML(child.id)}"
+                        title="Bolsa de dulces entregada (clic para desmarcar)"
+                        class="toggle-delivery-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-extrabold bg-sky-100 hover:bg-sky-200/80 text-sky-950 border border-sky-400 shadow-xs transition-all cursor-pointer select-none whitespace-nowrap"
+                    >
+                        <span class="w-3.5 h-3.5 rounded bg-sky-600 text-white flex items-center justify-center text-[10px] leading-none">✓</span>
+                        <span>Entregada</span>
+                    </button>
+                `;
+            }
+            return `
+                <button
+                    type="button"
+                    data-id="${escapeHTML(child.id)}"
+                    title="Clic para marcar bolsa de dulces entregada"
+                    class="toggle-delivery-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-bold bg-slate-50 hover:bg-sky-50 text-slate-600 hover:text-sky-900 border border-dashed border-slate-300 hover:border-sky-400 transition-all cursor-pointer select-none whitespace-nowrap"
+                >
+                    <span class="w-3.5 h-3.5 rounded border-[1.8px] border-slate-300 bg-white flex items-center justify-center"></span>
+                    <span>Entregar</span>
+                </button>
+            `;
+        }
+
+        function updatePaymentAndDeliveryButtons() {
             const baseList = getTowerAndSearchMatches();
             const paidCount = baseList.filter(c => Boolean(c.cuotaPagada)).length;
             const unpaidCount = baseList.length - paidCount;
 
+            const deliveredCount = baseList.filter(c => Boolean(c.bolsaEntregada)).length;
+            const pendingDelCount = baseList.length - deliveredCount;
+
             payCountAll.textContent = baseList.length;
             payCountPaid.textContent = paidCount;
             payCountUnpaid.textContent = unpaidCount;
+
+            delCountDone.textContent = deliveredCount;
+            delCountPending.textContent = pendingDelCount;
 
             paymentFilterGroup.querySelectorAll(".pay-filter-btn").forEach(btn => {
                 const mode = btn.getAttribute("data-pay-filter");
                 const isActive = activePaymentFilter === mode;
                 if (mode === "TODOS") {
                     btn.className = isActive
-                        ? "pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-pine-800 bg-pine-900 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
-                        : "pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all cursor-pointer flex items-center gap-1.5";
+                        ? "pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-pine-800 bg-pine-900 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1"
+                        : "pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all cursor-pointer flex items-center gap-1";
                 } else if (mode === "PAGADOS") {
                     btn.className = isActive
-                        ? "pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-700 bg-emerald-700 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
-                        : "pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 transition-all cursor-pointer flex items-center gap-1.5";
+                        ? "pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-700 bg-emerald-700 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1"
+                        : "pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 transition-all cursor-pointer flex items-center gap-1";
                 } else {
                     btn.className = isActive
-                        ? "pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-600 bg-amber-500 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
-                        : "pay-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-amber-900 transition-all cursor-pointer flex items-center gap-1.5";
+                        ? "pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-amber-600 bg-amber-500 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1"
+                        : "pay-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-amber-900 transition-all cursor-pointer flex items-center gap-1";
+                }
+            });
+
+            deliveryFilterGroup.querySelectorAll(".del-filter-btn").forEach(btn => {
+                const mode = btn.getAttribute("data-del-filter");
+                const isActive = activeDeliveryFilter === mode;
+                if (mode === "TODOS") {
+                    btn.className = isActive
+                        ? "del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-sky-900 bg-sky-900 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1"
+                        : "del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all cursor-pointer flex items-center gap-1";
+                } else if (mode === "ENTREGADOS") {
+                    btn.className = isActive
+                        ? "del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1"
+                        : "del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-sky-200 bg-sky-50/80 hover:bg-sky-100 text-sky-900 transition-all cursor-pointer flex items-center gap-1";
+                } else {
+                    btn.className = isActive
+                        ? "del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-slate-700 bg-slate-700 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1"
+                        : "del-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-all cursor-pointer flex items-center gap-1";
                 }
             });
         }
@@ -2069,7 +2278,7 @@
                 });
             });
 
-            updatePaymentFilterButtons();
+            updatePaymentAndDeliveryButtons();
 
             const list = getFilteredChildren();
             showingCount.textContent = list.length;
@@ -2077,7 +2286,9 @@
             const activeFilterParts = [];
             if (activeTowerFilter !== "TODAS") activeFilterParts.push(activeTowerFilter);
             if (activePaymentFilter === "PAGADOS") activeFilterParts.push("Cuota Pagada");
-            if (activePaymentFilter === "PENDIENTES") activeFilterParts.push("Pendientes de Pago");
+            if (activePaymentFilter === "PENDIENTES") activeFilterParts.push("Cuota Pendiente");
+            if (activeDeliveryFilter === "ENTREGADOS") activeFilterParts.push("Bolsa Entregada");
+            if (activeDeliveryFilter === "FALTAN") activeFilterParts.push("Bolsa por Entregar");
 
             if (activeFilterParts.length > 0) {
                 activeFilterBadge.textContent = `Filtro: ${activeFilterParts.join(" • ")}`;
@@ -2095,50 +2306,63 @@
 
             emptyState.classList.add("hidden");
 
-            // Tabla escritorio
+            // Tabla escritorio compacta y amigable
             adminTableBody.innerHTML = list.map((child, idx) => `
-                <tr class="hover:bg-amber-50/40 transition-colors ${child.cuotaPagada ? 'bg-emerald-50/20' : ''}">
-                    <td class="py-3.5 px-4 text-xs font-bold text-slate-400">${idx + 1}</td>
-                    <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHTML(child.nombre)}</td>
-                    <td class="py-3.5 px-4">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/80">
-                            ${escapeHTML(formatAge(child.edad))}
+                <tr class="hover:bg-amber-50/40 transition-colors ${child.bolsaEntregada ? 'bg-sky-50/25' : child.cuotaPagada ? 'bg-emerald-50/20' : ''}">
+                    <td class="py-2.5 px-2.5 text-xs font-bold text-slate-400 text-center">${idx + 1}</td>
+                    <td class="py-2.5 px-2.5 font-bold text-slate-900 leading-snug max-w-[240px]">${escapeHTML(child.nombre)}</td>
+                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                        <span title="${escapeHTML(formatAge(child.edad))}" class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11.5px] font-bold bg-amber-50 text-amber-900 border border-amber-200/80">
+                            ${escapeHTML(formatAgeCompact(child.edad))}
                         </span>
                     </td>
-                    <td class="py-3.5 px-4">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
+                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11.5px] font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
                             ${escapeHTML(child.torre)}
                         </span>
                     </td>
-                    <td class="py-3.5 px-4 font-bold text-slate-700">Depto. ${escapeHTML(child.departamento)}</td>
-                    <td class="py-3.5 px-4 text-center">
+                    <td class="py-2.5 px-2 text-center font-extrabold text-slate-700 whitespace-nowrap">${escapeHTML(child.departamento)}</td>
+                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
                         ${renderPaymentChecklistButton(child)}
                     </td>
-                    <td class="py-3.5 px-4 text-xs text-slate-500">${formatDate(child.createdAt)}</td>
-                    <td class="py-3.5 px-4 text-right space-x-1">
-                        <button
-                            type="button"
-                            data-id="${escapeHTML(child.id)}"
-                            class="edit-row-btn inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold text-pine-800 hover:bg-emerald-50 transition-colors cursor-pointer"
-                        >
-                            Editar
-                        </button>
-                        <button
-                            type="button"
-                            data-id="${escapeHTML(child.id)}"
-                            data-name="${escapeHTML(child.nombre)}"
-                            class="delete-row-btn inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold text-festive-600 hover:bg-red-50 transition-colors cursor-pointer"
-                        >
-                            Eliminar
-                        </button>
+                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                        ${renderDeliveryChecklistButton(child)}
+                    </td>
+                    <td class="py-2.5 px-2 text-center text-[11px] text-slate-400 whitespace-nowrap" title="${escapeHTML(formatDate(child.createdAt))}">
+                        ${escapeHTML(formatDateCompact(child.createdAt))}
+                    </td>
+                    <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center justify-end gap-1">
+                            <button
+                                type="button"
+                                data-id="${escapeHTML(child.id)}"
+                                title="Editar niño/a"
+                                class="edit-row-btn p-1.5 rounded-lg text-pine-800 hover:bg-emerald-50 transition-colors cursor-pointer"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-id="${escapeHTML(child.id)}"
+                                data-name="${escapeHTML(child.nombre)}"
+                                title="Eliminar registro"
+                                class="delete-row-btn p-1.5 rounded-lg text-festive-600 hover:bg-red-50 transition-colors cursor-pointer"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `).join("");
 
             // Tarjetas móvil
             adminCardsBody.innerHTML = list.map((child, idx) => `
-                <div class="p-4 flex flex-col gap-2.5 ${child.cuotaPagada ? 'bg-emerald-50/20' : ''}">
-                    <div class="flex items-start justify-between gap-3">
+                <div class="p-3.5 flex flex-col gap-2.5 ${child.bolsaEntregada ? 'bg-sky-50/25' : child.cuotaPagada ? 'bg-emerald-50/20' : ''}">
+                    <div class="flex items-start justify-between gap-2">
                         <div class="space-y-1">
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
@@ -2146,7 +2370,7 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5 text-xs">
                                 <span class="px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-900 border border-amber-200/80">
-                                    🎂 ${escapeHTML(formatAge(child.edad))}
+                                    🎂 ${escapeHTML(formatAgeCompact(child.edad))}
                                 </span>
                                 <span class="px-2 py-0.5 rounded-md font-bold bg-emerald-50 text-pine-800 border border-emerald-200/80">
                                     ${escapeHTML(child.torre)}
@@ -2179,9 +2403,15 @@
                             </button>
                         </div>
                     </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estado de Cuota:</span>
-                        ${renderPaymentChecklistButton(child)}
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10.5px] font-bold uppercase text-slate-500">Cuota:</span>
+                            ${renderPaymentChecklistButton(child)}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10.5px] font-bold uppercase text-slate-500">🍬 Dulces:</span>
+                            ${renderDeliveryChecklistButton(child)}
+                        </div>
                     </div>
                 </div>
             `).join("");
@@ -2191,6 +2421,14 @@
                 btn.addEventListener("click", () => {
                     const id = btn.getAttribute("data-id");
                     toggleChildPayment(id);
+                });
+            });
+
+            // Eventos checklist de entrega de bolsa de dulces
+            document.querySelectorAll(".toggle-delivery-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = btn.getAttribute("data-id");
+                    toggleChildDelivery(id);
                 });
             });
 
@@ -2206,6 +2444,7 @@
                     editTowerInput.value = TOWERS.includes(item.torre) ? item.torre : "Torre 1";
                     editAptInput.value = item.departamento || "";
                     editPaidInput.checked = Boolean(item.cuotaPagada);
+                    editDeliveredInput.checked = Boolean(item.bolsaEntregada);
                     editModal.classList.remove("hidden");
                 });
             });
@@ -2224,12 +2463,20 @@
         filterAllBtn.addEventListener("click", () => {
             activeTowerFilter = "TODAS";
             activePaymentFilter = "TODOS";
+            activeDeliveryFilter = "TODOS";
             renderAdminDashboard();
         });
 
         paymentFilterGroup.querySelectorAll(".pay-filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 activePaymentFilter = btn.getAttribute("data-pay-filter") || "TODOS";
+                renderAdminDashboard();
+            });
+        });
+
+        deliveryFilterGroup.querySelectorAll(".del-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeDeliveryFilter = btn.getAttribute("data-del-filter") || "TODOS";
                 renderAdminDashboard();
             });
         });
@@ -2246,6 +2493,7 @@
             const torre = editTowerInput.value;
             const departamento = editAptInput.value.trim();
             const cuotaPagada = editPaidInput.checked;
+            const bolsaEntregada = editDeliveredInput.checked;
             if (!id || !nombre || !departamento) return;
 
             const edadNum = Number(edadRaw);
@@ -2255,7 +2503,7 @@
             }
 
             try {
-                await updateChildRecord({ id, nombre, edad: String(edadNum), torre, departamento, cuotaPagada });
+                await updateChildRecord({ id, nombre, edad: String(edadNum), torre, departamento, cuotaPagada, bolsaEntregada });
                 editModal.classList.add("hidden");
                 showToast("Registro actualizado correctamente");
             } catch (err) {
@@ -2337,8 +2585,8 @@
                     "Torre": item.torre || "",
                     "Departamento": item.departamento || "",
                     "Estado Cuota": item.cuotaPagada ? "Pagada" : "Pendiente",
-                    "Fecha y Hora de Registro": formatDate(item.createdAt),
-                    "Regalo Entregado": ""
+                    "Bolsa de Dulces": item.bolsaEntregada ? "Entregada" : "Por entregar",
+                    "Fecha y Hora de Registro": formatDate(item.createdAt)
                 }));
 
                 const wsList = window.XLSX.utils.json_to_sheet(rowsData);
@@ -2349,32 +2597,38 @@
                     { wch: 14 },
                     { wch: 16 },
                     { wch: 16 },
-                    { wch: 24 },
-                    { wch: 18 }
+                    { wch: 18 },
+                    { wch: 24 }
                 ];
                 window.XLSX.utils.book_append_sheet(wb, wsList, "Niños Inscritos");
 
-                // Segunda hoja: Resumen por Torre (con desglose de Cuota Pagada vs Pendiente)
+                // Segunda hoja: Resumen por Torre (Cuota + Bolsas Entregadas)
                 const summaryData = TOWERS.map(t => {
                     const towerKids = allChildren.filter(c => c.torre === t);
                     const paid = towerKids.filter(c => Boolean(c.cuotaPagada)).length;
+                    const delivered = towerKids.filter(c => Boolean(c.bolsaEntregada)).length;
                     return {
                         "Torre": t,
                         "Total Niños": towerKids.length,
                         "Cuota Pagada": paid,
-                        "Pendientes de Pago": towerKids.length - paid
+                        "Pendientes de Pago": towerKids.length - paid,
+                        "Bolsas Entregadas": delivered,
+                        "Bolsas por Entregar": towerKids.length - delivered
                     };
                 });
                 const totalPaid = allChildren.filter(c => Boolean(c.cuotaPagada)).length;
+                const totalDelivered = allChildren.filter(c => Boolean(c.bolsaEntregada)).length;
                 summaryData.push({
                     "Torre": "TOTAL CONDOMINIO",
                     "Total Niños": allChildren.length,
                     "Cuota Pagada": totalPaid,
-                    "Pendientes de Pago": allChildren.length - totalPaid
+                    "Pendientes de Pago": allChildren.length - totalPaid,
+                    "Bolsas Entregadas": totalDelivered,
+                    "Bolsas por Entregar": allChildren.length - totalDelivered
                 });
 
                 const wsSummary = window.XLSX.utils.json_to_sheet(summaryData);
-                wsSummary["!cols"] = [{ wch: 24 }, { wch: 16 }, { wch: 16 }, { wch: 20 }];
+                wsSummary["!cols"] = [{ wch: 24 }, { wch: 14 }, { wch: 16 }, { wch: 20 }, { wch: 18 }, { wch: 20 }];
                 window.XLSX.utils.book_append_sheet(wb, wsSummary, "Resumen por Torre");
 
                 const paySuffix = activePaymentFilter === "PAGADOS"
@@ -2389,7 +2643,7 @@
 
             // Respaldo CSV compatible con Excel si no cargó CDN
             const BOM = "\uFEFF";
-            const headers = ["N°", "Nombre del Niño/a", "Edad", "Torre", "Departamento", "Estado Cuota", "Fecha y Hora"];
+            const headers = ["N°", "Nombre del Niño/a", "Edad", "Torre", "Departamento", "Estado Cuota", "Bolsa de Dulces", "Fecha y Hora"];
             const rows = list.map((item, idx) => [
                 idx + 1,
                 `"${(item.nombre || "").replace(/"/g, '""')}"`,
@@ -2397,6 +2651,7 @@
                 `"${(item.torre || "").replace(/"/g, '""')}"`,
                 `"${(item.departamento || "").replace(/"/g, '""')}"`,
                 `"${item.cuotaPagada ? "Pagada" : "Pendiente"}"`,
+                `"${item.bolsaEntregada ? "Entregada" : "Por entregar"}"`,
                 `"${formatDate(item.createdAt)}"`
             ]);
             const csvContent = BOM + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
@@ -2603,7 +2858,7 @@
         });
 
         function generateChristmasPdf(payMode = "TODOS") {
-            const list = getFilteredChildren(payMode);
+            const list = getFilteredChildren(payMode, "TODOS");
             if (list.length === 0) {
                 const emptyMsg = payMode === "PAGADOS"
                     ? "No hay niños con cuota pagada en esta selección."
@@ -2873,15 +3128,31 @@
                             }
                         }
 
-                        // Columna 7: Casilla dorada elegante para marcar la entrega del regalo
+                        // Columna 7: Casilla de entrega de bolsa de dulces (marcada si ya se entregó en sistema)
                         if (data.section === "body" && data.column.index === 7) {
-                            const size = 4.2;
+                            const rowChild = list[data.row.index];
+                            const isDelivered = Boolean(rowChild && rowChild.bolsaEntregada);
+                            const size = 4.4;
                             const sqX = data.cell.x + (data.cell.width - size) / 2;
                             const sqY = data.cell.y + (data.cell.height - size) / 2;
-                            doc.setDrawColor(180, 145, 55);
-                            doc.setLineWidth(0.35);
-                            doc.setFillColor(255, 255, 255);
-                            doc.roundedRect(sqX, sqY, size, size, 0.8, 0.8, "FD");
+
+                            if (isDelivered) {
+                                doc.setFillColor(224, 242, 254);
+                                doc.setDrawColor(2, 132, 199);
+                                doc.setLineWidth(0.4);
+                                doc.roundedRect(sqX, sqY, size, size, 0.8, 0.8, "FD");
+
+                                // Checkmark vectorial azul adentro de la casilla
+                                doc.setDrawColor(3, 105, 161);
+                                doc.setLineWidth(0.6);
+                                doc.line(sqX + 0.9, sqY + 2.3, sqX + 1.9, sqY + 3.3);
+                                doc.line(sqX + 1.9, sqY + 3.3, sqX + 3.5, sqY + 1.1);
+                            } else {
+                                doc.setDrawColor(180, 145, 55);
+                                doc.setLineWidth(0.35);
+                                doc.setFillColor(255, 255, 255);
+                                doc.roundedRect(sqX, sqY, size, size, 0.8, 0.8, "FD");
+                            }
                         }
                     }
                 });

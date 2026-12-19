@@ -120,6 +120,7 @@ async function ensurePostgresSchema(sql) {
       torre TEXT NOT NULL,
       departamento TEXT NOT NULL,
       cuota_pagada BOOLEAN NOT NULL DEFAULT FALSE,
+      bolsa_entregada BOOLEAN NOT NULL DEFAULT FALSE,
       created_at TEXT NOT NULL
     )
   `;
@@ -131,6 +132,10 @@ async function ensurePostgresSchema(sql) {
   await sql`
     ALTER TABLE registros_navidad_lomas
     ADD COLUMN IF NOT EXISTS cuota_pagada BOOLEAN NOT NULL DEFAULT FALSE
+  `;
+  await sql`
+    ALTER TABLE registros_navidad_lomas
+    ADD COLUMN IF NOT EXISTS bolsa_entregada BOOLEAN NOT NULL DEFAULT FALSE
   `;
   await sql`
     CREATE INDEX IF NOT EXISTS idx_navidad_lomas_created
@@ -167,7 +172,7 @@ async function listRecords(provider) {
     const rows = await withPostgresRetry(async (sql) => {
       await ensurePostgresSchema(sql);
       return await sql`
-        SELECT id, nombre, edad, torre, departamento, cuota_pagada, created_at
+        SELECT id, nombre, edad, torre, departamento, cuota_pagada, bolsa_entregada, created_at
         FROM registros_navidad_lomas
         ORDER BY created_at DESC
       `;
@@ -179,6 +184,7 @@ async function listRecords(provider) {
       torre: r.torre,
       departamento: r.departamento,
       cuotaPagada: Boolean(r.cuota_pagada),
+      bolsaEntregada: Boolean(r.bolsa_entregada),
       createdAt: r.created_at
     }));
   }
@@ -191,7 +197,11 @@ async function listRecords(provider) {
         try {
           const parsed = JSON.parse(raw[i + 1]);
           if (parsed && parsed.id) {
-            items.push({ ...parsed, cuotaPagada: Boolean(parsed.cuotaPagada) });
+            items.push({
+              ...parsed,
+              cuotaPagada: Boolean(parsed.cuotaPagada),
+              bolsaEntregada: Boolean(parsed.bolsaEntregada)
+            });
           }
         } catch (_) {
           // Ignorar entradas corruptas
@@ -202,7 +212,11 @@ async function listRecords(provider) {
         try {
           const parsed = typeof val === 'string' ? JSON.parse(val) : val;
           if (parsed && parsed.id) {
-            items.push({ ...parsed, cuotaPagada: Boolean(parsed.cuotaPagada) });
+            items.push({
+              ...parsed,
+              cuotaPagada: Boolean(parsed.cuotaPagada),
+              bolsaEntregada: Boolean(parsed.bolsaEntregada)
+            });
           }
         } catch (_) {}
       }
@@ -219,8 +233,8 @@ async function createRecord(provider, record) {
     await withPostgresRetry(async (sql) => {
       await ensurePostgresSchema(sql);
       await sql`
-        INSERT INTO registros_navidad_lomas (id, nombre, edad, torre, departamento, cuota_pagada, created_at)
-        VALUES (${record.id}, ${record.nombre}, ${record.edad}, ${record.torre}, ${record.departamento}, ${Boolean(record.cuotaPagada)}, ${record.createdAt})
+        INSERT INTO registros_navidad_lomas (id, nombre, edad, torre, departamento, cuota_pagada, bolsa_entregada, created_at)
+        VALUES (${record.id}, ${record.nombre}, ${record.edad}, ${record.torre}, ${record.departamento}, ${Boolean(record.cuotaPagada)}, ${Boolean(record.bolsaEntregada)}, ${record.createdAt})
       `;
     });
     return record;
@@ -260,8 +274,35 @@ async function togglePaymentRecord(provider, id, cuotaPagada) {
   throw new Error('NO_CLOUD_DB');
 }
 
+async function toggleDeliveryRecord(provider, id, bolsaEntregada) {
+  const deliveredBool = Boolean(bolsaEntregada);
+  if (provider === 'postgres') {
+    await withPostgresRetry(async (sql) => {
+      await ensurePostgresSchema(sql);
+      await sql`
+        UPDATE registros_navidad_lomas
+        SET bolsa_entregada = ${deliveredBool}
+        WHERE id = ${id}
+      `;
+    });
+    return { id, bolsaEntregada: deliveredBool };
+  }
+
+  if (provider === 'redis') {
+    const existingRaw = await redisCommand(['HGET', REDIS_HASH_KEY, id]);
+    if (!existingRaw) throw new Error('Registro no encontrado');
+    const parsed = JSON.parse(existingRaw);
+    const updated = { ...parsed, bolsaEntregada: deliveredBool };
+    await redisCommand(['HSET', REDIS_HASH_KEY, id, JSON.stringify(updated)]);
+    return updated;
+  }
+
+  throw new Error('NO_CLOUD_DB');
+}
+
 async function updateRecord(provider, record) {
   const paidBool = Boolean(record.cuotaPagada);
+  const deliveredBool = Boolean(record.bolsaEntregada);
   if (provider === 'postgres') {
     await withPostgresRetry(async (sql) => {
       await ensurePostgresSchema(sql);
@@ -271,15 +312,16 @@ async function updateRecord(provider, record) {
             edad = ${record.edad},
             torre = ${record.torre},
             departamento = ${record.departamento},
-            cuota_pagada = ${paidBool}
+            cuota_pagada = ${paidBool},
+            bolsa_entregada = ${deliveredBool}
         WHERE id = ${record.id}
       `;
     });
-    return { ...record, cuotaPagada: paidBool };
+    return { ...record, cuotaPagada: paidBool, bolsaEntregada: deliveredBool };
   }
 
   if (provider === 'redis') {
-    const existingRaw = await redisCommand(['HGET', REDIS_HASH_KEY, id]);
+    const existingRaw = await redisCommand(['HGET', REDIS_HASH_KEY, record.id]);
     let createdAt = new Date().toISOString();
     if (existingRaw) {
       try {
@@ -287,7 +329,7 @@ async function updateRecord(provider, record) {
         if (parsed.createdAt) createdAt = parsed.createdAt;
       } catch (_) {}
     }
-    const updated = { ...record, cuotaPagada: paidBool, createdAt };
+    const updated = { ...record, cuotaPagada: paidBool, bolsaEntregada: deliveredBool, createdAt };
     await redisCommand(['HSET', REDIS_HASH_KEY, record.id, JSON.stringify(updated)]);
     return updated;
   }
@@ -475,6 +517,7 @@ module.exports = async function handler(req, res) {
         torre,
         departamento,
         cuotaPagada: false,
+        bolsaEntregada: false,
         createdAt: new Date().toISOString()
       };
 
@@ -487,7 +530,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 3) Edición de registro o ticket de pago de cuota (solo Admin)
+    // 3) Edición de registro, ticket de cuota o check de bolsa de dulces (solo Admin)
     if (req.method === 'PUT') {
       const body = await parseBody(req);
       if (!isAdminAuthorized(req, body.password)) {
@@ -512,11 +555,21 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true, item: toggled });
       }
 
+      // Cambio rápido de check de entrega de bolsa de dulces
+      if (body.action === 'toggle_entrega') {
+        if (!id) {
+          return res.status(400).json({ ok: false, error: 'Falta el ID del registro.' });
+        }
+        const toggled = await toggleDeliveryRecord(provider, id, Boolean(body.bolsaEntregada));
+        return res.status(200).json({ ok: true, item: toggled });
+      }
+
       const nombre = cleanText(body.nombre, 120);
       const edadRaw = cleanText(body.edad, 20);
       const torre = cleanText(body.torre, 30);
       const departamento = cleanText(body.departamento, 30);
       const cuotaPagada = Boolean(body.cuotaPagada);
+      const bolsaEntregada = Boolean(body.bolsaEntregada);
 
       const edadNum = edadRaw === '' ? '' : Number(edadRaw);
       if (
@@ -538,7 +591,8 @@ module.exports = async function handler(req, res) {
         edad: edadRaw === '' ? '' : String(edadNum),
         torre,
         departamento,
-        cuotaPagada
+        cuotaPagada,
+        bolsaEntregada
       });
       return res.status(200).json({ ok: true, item: updated });
     }
